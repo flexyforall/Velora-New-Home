@@ -70,7 +70,7 @@
   const apps = { fr: $('.app-fr'), dm: $('.app-dm') };
   const notifs = { fr: $('[data-notif="fr"]'), dm: $('[data-notif="dm"]') };
   const order = ['fr', 'dm'];
-  const CYCLE = 6500;
+  const CYCLE = 5000;
   let heroIdx = 0, heroTimers = [], heroVisible = true, heroRunning = false, cycleTimer = null;
 
   $$('#frBars .day').forEach((d, j) => d.style.setProperty('--j', j));
@@ -274,12 +274,21 @@
   // stage: the same light finishing its way into the symbol
   $$('#sLines g:first-child path').forEach((p, i) => addFlow(p, $('#sLines'), { color: '#e55a7f', peak: .85, period: 460, dur: 4.6 + i * .5, begin: i * 1.1, group: 'stage' }));
   // products: soft white light along the lines into the symbol, and out along the beam
-  $$('.pr-lines .vec path, .pr-lines .beam line').forEach((p, i) => {
-    p.classList.add('base'); p.setAttribute('pathLength', '1');
-    const beam = p.tagName === 'line';
-    addFlow(p, p.ownerSVGElement, beam
-      ? { color: '#ffffff', peak: .45, period: 1400, dur: 10, axis: 'x', begin: 2, group: 'products' }
-      : { color: '#ffffff', peak: .42, period: 1300, dur: 12 + i * 1.4, begin: i * 3, group: 'products' });
+  $$('.pr-lines .vec path, .pr-lines .beam line').forEach(p => { p.classList.add('base'); p.setAttribute('pathLength', '1'); });
+  $$('.pr-lines svg').forEach((svg, i) => {
+    const beam = !!svg.closest('.beam');
+    svg.querySelectorAll('linearGradient').forEach(g => {
+      const dx = +g.getAttribute('x2') - +g.getAttribute('x1'), dy = +g.getAttribute('y2') - +g.getAttribute('y1');
+      const sx = beam ? dx : -dx, sy = beam ? dy : -dy;     // drift toward the Velora symbol / out along the beam
+      g.setAttribute('spreadMethod', 'repeat');
+      if (reduce) return;
+      const an = document.createElementNS(SVGNS, 'animateTransform');
+      an.setAttribute('attributeName', 'gradientTransform'); an.setAttribute('type', 'translate');
+      an.setAttribute('from', '0 0'); an.setAttribute('to', `${sx.toFixed(1)} ${sy.toFixed(1)}`);
+      an.setAttribute('dur', (beam ? 14 : 16 + i * 2.5) + 's'); an.setAttribute('begin', -(i * 4) + 's'); an.setAttribute('repeatCount', 'indefinite');
+      g.appendChild(an);
+    });
+    (groups.products = groups.products || new Set()).add(svg);
   });
   var setGroup = (g, on) => (groups[g] || []).forEach(s => { try { on ? s.unpauseAnimations() : s.pauseAnimations(); } catch (e) {} });
   new IntersectionObserver(([e]) => setGroup('values', e.isIntersecting)).observe($('#values'));
@@ -406,8 +415,9 @@
   let smoothD = null, lastY = scrollY;
   const hdr = $('#hdr'), vcards = $$('.vcard');
   // viewport y = s*(1+k) + b  (s = top of the values section). Title moves at 35% speed, cards at ~150%
-  const CARDS = [{ k: .6, b: 748 }, { k: .9, b: 926 }, { k: 1.2, b: 1164 }], CARD_TOP = [82.29, 210.29, 664];
-  const T_BASE = 380, T_RELEASE = -420;                    // title: flows in, holds at screen centre, then leaves
+  const CARDS = [{ k: 1.5, b: 712 }, { k: .9, b: 926 }, { k: .45, b: 1030 }], CARD_TOP = [82.29, 210.29, 664];
+  const T_BASE = 380, T_RELEASE = -420;
+  const vpx = $$('.v-px .px').map(el => ({ el, k: (Math.random() * 0.9 - 0.35) }));   // -0.35 .. 0.55 of page speed                    // title: flows in, holds at screen centre, then leaves
   function onScroll() {
     /* header: hide on the way down, show on the way up */
     const y = scrollY, dy = y - lastY;
@@ -418,7 +428,7 @@
     const hp = easeIO(range(H - hv.bottom, 10, H - 220));
     const hw = heroVisual.offsetWidth;
     const target = Math.min(innerWidth / Z, 1440) - 44;   // header container: 22px side padding
-    heroVisual.style.setProperty('--hs', (1 - hp * (1 - Math.min(1, target / hw))).toFixed(5));
+    heroVisual.style.setProperty('--hx', (hp * Math.max(0, (hw - target) / 2)).toFixed(2) + 'px');
     heroVisual.style.setProperty('--hc', (1 - hp).toFixed(3));
 
     /* values: title moves slower than the cards, each card at its own speed */
@@ -429,6 +439,7 @@
     vTitle.style.setProperty('--ty', ty.toFixed(1) + 'px');
     const tc = vr.top + 470 + ty; // title centre in viewport
     vTitle.style.setProperty('--to', clamp((tc - 130) / 150).toFixed(3));
+    vpx.forEach(({ el, k }) => el.style.setProperty('--py', (k * vr.top).toFixed(1) + 'px'));
     vcards.forEach((c, i) => { const { k, b } = CARDS[i]; c.style.setProperty('--cy', (k * vr.top + b - CARD_TOP[i]).toFixed(1) + 'px'); });
     if (tc < H * .82) vTitle.classList.add('is-in');
     tick();
