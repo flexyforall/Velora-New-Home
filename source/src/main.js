@@ -390,7 +390,7 @@
     if (t.classList.contains('is-disabled')) return;
     if (live) { setProduct(t.dataset.p); return; }
     active = t.dataset.p;            // before products arrive: jump to the products state
-    const j = $('#journey'), top = j.getBoundingClientRect().top + scrollY;
+    const j = $('#journey'), top = j.getBoundingClientRect().top + scrollY - jShift * Z;
     lenis ? lenis.scrollTo(top + JOURNEY.E * Z) : scrollTo({ top: top + JOURNEY.E * Z, behavior: 'smooth' });
   }));
   setProduct('fr', { replay: false });
@@ -399,7 +399,7 @@
      SCROLL ENGINE
      ========================================================= */
   const JOURNEY = {};
-  const LAG = .4, LAG_FROM = 420, TOOLS_UP = 124;   // symbol + title + icons are centred as one group: symbol centre = mid - 124                       // the symbol starts trailing when the stage top is 500px from the top
+  const LAG = .4, LAG_FROM = 340, TOOLS_UP = 124;   // symbol + title + icons are centred as one group: symbol centre = mid - 124                       // the symbol starts trailing when the stage top is 500px from the top
   function computeJourney() {
     const mid = H / 2, pin = (286 + LAG * LAG_FROM - (mid - TOOLS_UP)) / (1 - LAG);   // d at which the symbol reaches its spot
     Object.assign(JOURNEY, { pin, A: pin - 20, B0: pin + 250, B1: pin + 940 });
@@ -407,10 +407,31 @@
     JOURNEY.D0 = JOURNEY.C1 + 10; JOURNEY.D1 = JOURNEY.D0 + 410; JOURNEY.E = JOURNEY.D1 + 60;
     root.style.setProperty('--JH', (JOURNEY.D1 + 260) + 'px');
     root.style.setProperty('--mid', mid + 'px');
+    computeValues();
   }
+  /* values (storyboard): the title pins at the screen centre while /01 /02 /03 scroll past it.
+     Card positions follow the storyboard; the stack moves faster than the page (ease in/out)
+     so the section needs less scroll. VAL.E is the scroll that is saved. */
+  const VAL = {}, T_NAT = 380, G = [0, 344, 794], DELTA = [.08, -.05, 0];
+  function computeValues() {
+    const mid = H / 2, sPin = mid - T_NAT, q0 = sPin - H * .6;
+    let Hv = 900, E = 0, ex0 = 0, W = 1;
+    for (let i = 0; i < 300; i++) {
+      W = sPin + Hv - q0; E = .9 * W;
+      ex0 = E * smooth(-q0 / W);
+      Hv = .7 * Hv + .3 * (1516 - E + ex0);
+    }
+    W = sPin + Hv - q0;
+    Object.assign(VAL, { sPin, q0, W, E, ex0, Hv });
+    values.style.height = Hv.toFixed(1) + 'px';
+    vpxEls.forEach(p => p.el.style.top = (p.top * Hv / 1019).toFixed(1) + 'px');
+  }
+  const smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+  const values = $('#values'), vLines = $('#vLines');
+  const vpxEls = $$('.v-px .px').map(el => ({ el, top: parseFloat(el.style.top) }));
   computeJourney();
   addEventListener('resize', () => { computeJourney(); onScroll(); });
-  const heroVisual = $('#heroVisual'), vTitle = $('#vTitle'), values = $('#values');
+  const heroVisual = $('#heroVisual'), vTitle = $('#vTitle');
   const journey = $('#journey'), stage = $('#stage'), floatIcon = $('#floatIcon'), toolsTitle = $('#toolsTitle'), sLines = $('#sLines');
   const combos = [[0, 1, 2, 3, 4], [0, 1, 3, 4], [0, 2], [1, 2, 3], [2, 3, 4], [0, 4], [0, 1, 2, 3, 4]];
   let comboIdx = 0, comboTimer = null, inCombos = false;
@@ -422,12 +443,10 @@
   }
   function stopCombos() { if (!inCombos) return; inCombos = false; clearTimeout(comboTimer); comboIdx = 0; applyCombo(combos[0]); }
 
-  let smoothD = null, lastY = scrollY;
+  let smoothD = null, lastY = scrollY, jShift = 0;
   const hdr = $('#hdr'), vcards = $$('.vcard');
   // viewport y = s*(1+k) + b  (s = top of the values section). Title moves at 35% speed, cards at ~150%
   // 02 slower, 03 fast enough to catch it up
-  const CARDS = [{ k: 1.2, b: 724 }, { k: .7, b: 880 }, { k: 1, b: 1052 }], CARD_TOP = [82.29, 210.29, 664];
-  const T_BASE = 380, T_RELEASE = -420;
   const vpx = $$('.v-px .px').map(el => ({ el, k: (Math.random() * 0.9 - 0.35) }));   // -0.35 .. 0.55 of page speed                    // title: flows in, holds at screen centre, then leaves
   function onScroll() {
     /* header: hide on the way down, show on the way up */
@@ -442,19 +461,27 @@
     heroVisual.style.setProperty('--hx', (hp * Math.max(0, (hw - target) / 2)).toFixed(2) + 'px');
     heroVisual.style.setProperty('--hc', (1 - hp).toFixed(3));
 
-    /* values: title moves slower than the cards, each card at its own speed */
+    /* values: storyboard — title pinned at the centre, cards pass it, the symbol trails /03 */
     const vr = rectOf(values);
-    const s = vr.top, mid = H / 2;
-    const rel = (mid + 90 - CARDS[1].b) / (1 + CARDS[1].k);              // s at which card 02 touches the title
-    const dist = Math.max(0, rel - s);
-    const tcTarget = s + T_BASE > mid ? s + T_BASE : mid - (dist * 1.2 + dist * dist / 160);
-    const ty = tcTarget - (s + 470);
-    vTitle.style.setProperty('--ty', ty.toFixed(1) + 'px');
-    const tc = vr.top + 470 + ty; // title centre in viewport
-
+    const s = vr.top, mid = H / 2, V = VAL;
+    const q = V.sPin - s;                                   // page scroll since the title pinned
+    const ex = V.E * smooth((q - V.q0) / V.W);              // extra travel of the card stack
+    const P = q + ex - V.ex0;                               // stack progress since the pin
+    const ys = G.map((g, i) => { const y = mid + 224 + g - P; return y + DELTA[i] * (y - mid); });
+    vcards.forEach((c, i) => c.style.setProperty('--cy', (ys[i] - s).toFixed(1) + 'px'));
+    let tc = mid;
+    if (q <= 0) tc = s + T_NAT;
+    else { const dl = (mid + 118) - (mid + 1018 - P); if (dl > 0) tc = mid - (dl + dl * dl / 400); }
+    vTitle.style.setProperty('--ty', (tc - s - 470).toFixed(1) + 'px');
+    const jTop = mid + 1136 - P;                            // journey (symbol stage) top in the viewport
+    jShift = jTop - (s + V.Hv);
+    journey.style.transform = jShift > .05 ? `translateY(${jShift.toFixed(1)}px)` : '';
+    values.style.setProperty('--gap', Math.max(0, jShift).toFixed(1) + 'px');
+    const lTop = jTop - 2208;                               // svg top (lines end 231px into the stage)
+    vLines.style.transform = `translateY(${(lTop - s).toFixed(1)}px)`;
+    vLines.style.clipPath = `inset(${Math.max(0, s + 10 - lTop).toFixed(1)}px 0 0 0)`;
     vpx.forEach(({ el, k }) => el.style.setProperty('--py', (k * vr.top).toFixed(1) + 'px'));
-    vcards.forEach((c, i) => { const { k, b } = CARDS[i]; c.style.setProperty('--cy', (k * vr.top + b - CARD_TOP[i]).toFixed(1) + 'px'); });
-    if (tc < H * .82) vTitle.classList.add('is-in');
+    if (tc < H * .9) vTitle.classList.add('is-in');
     tick();
   }
 
@@ -500,7 +527,6 @@
     const W = products.offsetWidth || 1440;
     products.style.setProperty('--psx', (1 - (32 * (1 - k)) / W).toFixed(5));
     $('.products-bg').style.borderRadius = (4 * (1 - k)).toFixed(2) + 'px';
-    ptabs.style.setProperty('--k', k.toFixed(3));
     floatIcon.classList.toggle('glow-dark', k > .5);
     aur.set(k > 0.02);
 
@@ -510,6 +536,9 @@
     const barH = c > .3 ? 52 : 64;
     const by = lerp(lerp(mid + 150, mid + 149, c), H - 40 - 26, k) - barH / 2;
     ptabs.style.transform = `translate(-50%, ${by.toFixed(1)}px)`;
+    // recolour at once when the bar meets the dark panel (no half-grey state)
+    const darkTop = (1 - k) * H;
+    ptabs.classList.toggle('on-dark', k > .001 && darkTop <= by + barH / 2);
 
     /* E: products live */
     if (k > .995) setLive(true); else if (k < .5) setLive(false);

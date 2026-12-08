@@ -1,3 +1,4 @@
+@property --k{syntax:'<number>';inherits:true;initial-value:0}
 /* =========================================================
    Velora — Homepage (desktop 1440). Fonts: Manrope + Newsreader Italic
    ========================================================= */
@@ -288,7 +289,9 @@ body{font-variant-ligatures:no-common-ligatures}
 .values{position:relative;z-index:2;height:1019px;background:linear-gradient(180deg,#fff,#fafafa)}
 .values-in{position:relative;width:1440px;height:100%;margin:0 auto}
 .v-px,.s-px{position:absolute;inset:0;pointer-events:none}
-.v-lines{position:absolute;left:169px;top:10.5px;overflow:visible}
+.v-lines{position:absolute;left:169px;top:0;overflow:visible;will-change:transform}
+.values::after{content:"";position:absolute;left:0;right:0;top:100%;height:calc(var(--gap,0px) + 1px);background:#fafafa;pointer-events:none;z-index:-1}
+.journey{will-change:transform}
 .v-fade{position:absolute;left:-47px;width:1535px;top:-36px;background:linear-gradient(180deg,#fff,rgba(255,255,255,0));pointer-events:none}
 .v-fade-1{height:181px}.v-fade-2{height:101px}
 .v-title{position:absolute;left:50%;top:470px;width:800px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;
@@ -346,7 +349,7 @@ body{font-variant-ligatures:no-common-ligatures}
 
 
 /* product tabs (icons → labelled bar → dark tabs) */
-.ptabs{--k:0;position:absolute;left:50%;top:0;z-index:5;width:max-content;display:flex;align-items:center;padding:4px;border-radius:4px;
+.ptabs{--k:0;transition:--k .35s ease;position:absolute;left:50%;top:0;z-index:5;width:max-content;display:flex;align-items:center;padding:4px;border-radius:4px;
   transform:translate(-50%,528px);will-change:transform;pointer-events:none}
 .ptabs.is-live{pointer-events:auto}
 .ptabs-bg{position:absolute;inset:0;border-radius:4px;opacity:0;transition:opacity .8s var(--ease);
@@ -369,11 +372,12 @@ body{font-variant-ligatures:no-common-ligatures}
 .ptabs.is-shown .pt:nth-of-type(3) .pt-ic{transition-delay:.12s}
 .ptabs.is-shown .pt:nth-of-type(4) .pt-ic{transition-delay:.18s}
 .ptabs.is-shown .pt:nth-of-type(5) .pt-ic{transition-delay:.24s}
-.ptabs.is-shown .pt.is-off .pt-ic,.pt.is-off .pt-ic{width:0;opacity:0;transform:none;transition:opacity .35s ease,width .6s var(--ease) .32s}
-.mode-icons.is-shown .pt:not(.is-off) .pt-ic{transition:width .6s var(--ease),opacity .4s ease .42s,height .8s var(--ease),transform .8s var(--ease),box-shadow .8s var(--ease)}
+.ptabs.is-shown .pt.is-off .pt-ic,.pt.is-off .pt-ic{opacity:0;transform:none;box-shadow:none;transition:opacity .35s ease,box-shadow .35s ease}
+.mode-icons .pt{transition:margin .6s var(--ease)}
+.mode-icons .pt.is-off{margin:0 -56px 0 0;transition:margin .6s var(--ease) .32s}
+.mode-icons.is-shown .pt:not(.is-off) .pt-ic{transition:opacity .4s ease .42s,height .8s var(--ease),transform .8s var(--ease),box-shadow .8s var(--ease)}
 .pt-ic svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .pt-ic svg{flex:none}
-.pt.is-off{margin:0}
 .pt-lb{position:relative;display:grid;grid-template-columns:0fr;transition:grid-template-columns .8s var(--ease)}
 .pt-lb>span{min-width:0;overflow:hidden;white-space:nowrap;padding-left:0;font-size:14px;font-weight:500;line-height:1.2;text-align:left;
   color:color-mix(in srgb,rgba(255,255,255,.8) calc(var(--k)*100%),var(--ink));transition:padding .8s var(--ease)}
@@ -384,6 +388,7 @@ body{font-variant-ligatures:no-common-ligatures}
 .mode-bar .pt-ic svg{width:24px;height:24px}
 .mode-bar .pt-lb{grid-template-columns:1fr}
 .mode-bar .pt-lb>span{padding-left:8px}
+.ptabs.on-dark{--k:1}
 .ptabs.is-live .pt.is-active .pt-bg{opacity:1}
 .ptabs.is-live .pt.is-active .pt-ic{background:var(--pc);color:#fff}
 .ptabs.is-live .pt.is-active .pt-lb>span{color:#fff}
