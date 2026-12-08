@@ -402,8 +402,8 @@
   const LAG = .4, LAG_FROM = 340, TOOLS_UP = 124;   // symbol + title + icons are centred as one group: symbol centre = mid - 124                       // the symbol starts trailing when the stage top is 500px from the top
   function computeJourney() {
     const mid = H / 2, pin = (286 + LAG * LAG_FROM - (mid - TOOLS_UP)) / (1 - LAG);   // d at which the symbol reaches its spot
-    Object.assign(JOURNEY, { pin, A: pin - 20, B0: pin + 250, B1: pin + 940 });
-    JOURNEY.C0 = JOURNEY.B1; JOURNEY.C1 = JOURNEY.C0 + 270;
+    Object.assign(JOURNEY, { pin, A: pin - 20, B0: pin + 120, B1: pin + 560 });
+    JOURNEY.C0 = JOURNEY.B1; JOURNEY.C1 = JOURNEY.C0 + 220;
     JOURNEY.D0 = JOURNEY.C1 + 10; JOURNEY.D1 = JOURNEY.D0 + 410; JOURNEY.E = JOURNEY.D1 + 60;
     root.style.setProperty('--JH', (JOURNEY.D1 + 260) + 'px');
     root.style.setProperty('--mid', mid + 'px');
