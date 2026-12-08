@@ -1,0 +1,45 @@
+<!-- ===== Product copy ===== -->
+<template id="tpl-copy">
+  <div class="pc" data-p="fr">
+    <div class="pc-label"><span class="pc-logo" style="--pc:#5b3fd4"><img src="assets/pr_LogoGlyph.svg" width="12.49" height="12.49" alt=""></span><span>Fundraising</span></div>
+    <h3 class="pc-title">Run campaigns that convert more donors</h3>
+    <p class="pc-desc">Online giving, campaigns and donation forms that turn first-time supporters into recurring donors.</p>
+    <a class="btn-sec2" href="#"><span>Explore Fundraising</span><span class="btn-arrow2"><img src="assets/pr_ArrowRight.svg" width="16" height="16" alt=""></span></a>
+  </div>
+  <div class="pc" data-p="dm">
+    <div class="pc-label"><span class="pc-logo" style="--pc:#8551cf"><img src="assets/crm_Logo.svg" width="26.18" height="26.18" alt=""></span><span>CRM</span></div>
+    <h3 class="pc-title">Turn one-time donors into regular givers</h3>
+    <p class="pc-desc">Donor profiles, gift history and automated thank-yous in one place, so your team can focus on building relationships.</p>
+    <a class="btn-sec2" href="#"><span>Explore CRM</span><span class="btn-arrow2"><img src="assets/pr_ArrowRight.svg" width="16" height="16" alt=""></span></a>
+  </div>
+</template>
+
+<!-- ===== Product visuals ===== -->
+<template id="tpl-visual">
+  <!-- Fundraising (Figma 2355:11217) -->
+  <div class="pv pv-r4" data-p="fr">
+    <div class="pv-head u"><span class="pv-logo" style="background:#efebfc"><img src="assets/pr_Product.svg" width="22.4" height="22.4" alt=""></span><span class="pv-tt"><b>Year-end appeal</b><small>Campaign, Dec 1 to 31</small></span><span class="pv-live"><img src="assets/pr_Dot.svg" width="7" height="7" alt="">Live</span></div>
+    <div class="pv-raised u"><div class="pv-amt"><b data-count="248310" data-prefix="$">$248,310</b><small>of $300,000</small></div><div class="pv-prog" style="--t:#cfc6f5;--f:#5b3fd4"><i class="gx" style="--w:300.907px"></i></div><div class="pv-meta"><small>83% of goal</small><span class="sp"></span><small>18 days left</small></div></div>
+    <div class="pv-kpis u"><div><small>Donors</small><p><b data-count="1284">1,284</b><em>+8%</em></p></div><div><small>Avg. gift</small><p><b data-count="193" data-prefix="$">$193</b><em>+3%</em></p></div><div><small>Monthly</small><p><b data-count="312">312</b></p></div></div>
+    <div class="pv-list"><p class="pv-lh u">Recent gifts</p>
+      <div class="pv-li u"><span class="av26">MR</span><span class="pv-lt"><span class="pv-ln"><b>Maria Ruiz</b><span class="tag" style="--tb:#efebfc;--tc:#5b3fd4">Monthly</span></span><small>2m ago</small></span><b class="pv-la">$250</b></div>
+      <div class="pv-li last u"><span class="av26">JO</span><span class="pv-lt"><span class="pv-ln"><b>James Okafor</b></span><small>14m ago</small></span><b class="pv-la">$100</b></div>
+    </div>
+    <div class="pv-ma u"><div class="ma-card"><span class="ma-logo"><img src="assets/pr_Product1.svg" width="15.4" height="15.4" alt=""></span><span><small>Mission Assistant</small><b>38 donors usually give in December.</b></span></div></div>
+  </div>
+
+  <!-- CRM / Donor Management (Figma 2355:12936) -->
+  <div class="pv pv-r8" data-p="dm">
+    <div class="pv-head pv-head-crm u"><span class="av34">MR</span><span class="pv-tt"><b>Maria Ruiz</b><small>Donor since 2019</small></span><span class="tag tag-l">Monthly giver</span><span class="tag tag-l">Major donor</span></div>
+    <div class="pv-kpis crm-top u">
+      <div class="crm-life"><b data-count="12480" data-prefix="$">$12,480</b><p><small>lifetime giving</small><em>+24% vs last year</em></p></div>
+      <div class="crm-bars"><div class="mini-bars">{{crmbars}}</div><small>Last 12 months</small></div>
+    </div>
+    <div class="pv-kpis crm-k u"><div><small>Gifts</small><p><b data-count="38">38</b><em>+6</em></p></div><div><small>Avg. gift</small><p><b data-count="328" data-prefix="$">$328</b><em>+12%</em></p></div><div><small>Last gift</small><p><b>2 days</b></p></div></div>
+    <div class="pv-list crm-j"><p class="pv-lh u">Donor journey</p>
+      <div class="pv-li j u"><span class="jt"><img src="assets/crm_Envelope.svg" width="13" height="13" alt=""></span><span class="pv-ln"><b>Thank-you email sent</b><span class="tag" style="--tb:#f7f7f7;--tc:#6b6e78">Automated</span></span><span class="sp"></span><small class="d">2d</small></div>
+      <div class="pv-li j last u"><span class="jt"><img src="assets/crm_HandHeart.svg" width="13" height="13" alt=""></span><span class="pv-ln"><b>Monthly gift received</b><b>$250</b></span><span class="sp"></span><small class="d">2d</small></div>
+    </div>
+    <div class="pv-ma pb16 u"><div class="ma-card"><span class="ma-logo"><img src="assets/crm_Product.svg" width="15.4" height="15.4" alt=""></span><span><small>Mission Assistant</small><b>Maria is ready for a $300 monthly ask.</b></span></div></div>
+  </div>
+</template>

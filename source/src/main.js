@@ -1,0 +1,450 @@
+/* Velora homepage — interactions & motion */
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeIO = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const range = (v, a, b) => clamp((v - a) / (b - a));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  const page = $('#page');
+  let lenis = null;
+  const root = document.documentElement;
+  let Z = 1, H = 812;
+
+  /* ---------- fit 1440 design to the viewport ---------- */
+  function fit() {
+    Z = Math.min(1, innerWidth / 1440);
+    page.style.zoom = Z === 1 ? '' : Z;
+    H = innerHeight / Z;
+    root.style.setProperty('--H', H + 'px');
+  }
+  fit();
+  addEventListener('resize', () => { fit(); onScroll(); });
+  const rectOf = el => { const r = el.getBoundingClientRect(); return { top: r.top / Z, bottom: r.bottom / Z, height: r.height / Z }; };
+
+  /* ---------- number formatting / counters ---------- */
+  const fmt = (n, el) => (el.dataset.prefix || '') + Math.round(n).toLocaleString('en-US') + (el.dataset.suffix || '');
+  function lockWidth(el, value) {
+    el.style.minWidth = '';
+    const keep = el.textContent;
+    el.textContent = fmt(value, el);
+    el.style.minWidth = el.getBoundingClientRect().width / Z + 'px';
+    el.textContent = keep;
+  }
+  function tween(el, from, to, dur = 1400, delay = 0) {
+    el._tw && cancelAnimationFrame(el._tw);
+    el.textContent = fmt(from, el);
+    const t0 = performance.now() + delay;
+    const step = now => {
+      const t = clamp((now - t0) / dur);
+      el.textContent = fmt(lerp(from, to, easeOut(t)), el);
+      if (t < 1) el._tw = requestAnimationFrame(step);
+    };
+    el._tw = requestAnimationFrame(step);
+  }
+  function countIn(container, delay = 250) {
+    $$('[data-count]', container).forEach(el => {
+      const to = +el.dataset.count;
+      lockWidth(el, to);
+      if (reduce) { el.textContent = fmt(to, el); return; }
+      tween(el, 0, to, 1500, delay);
+    });
+  }
+  /* replay the stagger animation of a container */
+  function play(container, base = 0) {
+    $$('.u', container).forEach((el, i) => { el.style.setProperty('--i', i); el.style.setProperty('--base', base + 'ms'); });
+    container.classList.remove('play'); void container.offsetWidth; container.classList.add('play');
+    countIn(container, base + 250);
+  }
+
+  /* =========================================================
+     HERO — intro + rotating product
+     ========================================================= */
+  const typedEl = $('#typed'), caret = $('#caret');
+  const words = { fr: 'fundraising', dm: 'donor management' };
+  const apps = { fr: $('.app-fr'), dm: $('.app-dm') };
+  const notifs = { fr: $('[data-notif="fr"]'), dm: $('[data-notif="dm"]') };
+  const order = ['fr', 'dm'];
+  const CYCLE = 8000;
+  let heroIdx = 0, heroTimers = [], heroVisible = true, heroRunning = false, cycleTimer = null;
+
+  $$('#frBars .day').forEach((d, j) => d.style.setProperty('--j', j));
+  $$('.bars5 i').forEach((b, n) => b.style.setProperty('--n', n));
+
+  const later = (fn, ms) => heroTimers.push(setTimeout(fn, ms));
+  const clearHero = () => { heroTimers.forEach(clearTimeout); heroTimers = []; };
+
+  function resetApp(p) {
+    if (p === 'fr') {
+      const a = $('#frAmount'); a.dataset.count = 38320;
+      $('#frDonors').dataset.count = 411;
+      $('#frProg').style.setProperty('--w', '576.4px');
+      const last = $('#frBars .day:last-child .on'); last.style.height = '47.729px';
+    } else {
+      $('#dmDon').dataset.count = 127; $('#dmRev').dataset.count = 24760;
+      const r = $('#dmNewRow'); r.classList.add('collapsed'); r.classList.remove('flash');
+    }
+  }
+  function updateApp(p) {           // the "new gift" lands
+    if (p === 'fr') {
+      tween($('#frAmount'), 38320, 38420, 900);
+      tween($('#frDonors'), 411, 412, 600);
+      const g = $('#frProg'); g.style.setProperty('--w', '577.885px'); g.classList.remove('bump'); void g.offsetWidth; g.classList.add('bump');
+      $('#frBars .day:last-child .on').style.height = '58px';
+    } else {
+      tween($('#dmDon'), 127, 128, 600);
+      tween($('#dmRev'), 24760, 24860, 900);
+      const r = $('#dmNewRow'); r.classList.remove('collapsed'); r.classList.add('flash');
+      setTimeout(() => r.classList.remove('flash'), 1800);
+    }
+  }
+  function showApp(p) {
+    clearHero();
+    Object.entries(apps).forEach(([k, el]) => el.classList.toggle('is-active', k === p));
+    Object.values(notifs).forEach(n => n.classList.remove('is-in'));
+    resetApp(p);
+    play(apps[p], 120);
+    later(() => notifs[p].classList.add('is-in'), 2500);
+    later(() => updateApp(p), 3000);
+  }
+  /* word swap: the caret deletes the old word letter by letter, then types the new one.
+     The word box glides to each new width, so the centred line never jumps. */
+  const meas = document.createElement('span');
+  meas.className = 'typed typed-measure'; meas.setAttribute('aria-hidden', 'true');
+  typedEl.parentNode.appendChild(meas);
+  function layout(word) {                       // width of every prefix + each letter's x (for one continuous gradient)
+    meas.innerHTML = [...word].map(ch => `<span class="ch">${ch}</span>`).join('');
+    const x0 = meas.getBoundingClientRect().left, cs = $$('.ch', meas);
+    const pad = parseFloat(getComputedStyle(cs[0]).paddingLeft) || 0;
+    const xs = cs.map(c => (c.getBoundingClientRect().left - x0) / Z + pad);
+    const ws = cs.map(c => (c.getBoundingClientRect().right - x0) / Z - pad);
+    return { xs, ws, full: ws[ws.length - 1] };
+  }
+  function letter(ch, x, full) {
+    const s = document.createElement('span');
+    s.className = 'ch'; s.textContent = ch; s.setAttribute('aria-hidden', 'true');
+    s.style.backgroundSize = (full + 80) + 'px 100%';   // room for the last italic glyph's overhang s.style.backgroundPosition = `${-x}px 0`;
+    return s;
+  }
+  let cur = 'fundraising', curL = null;
+  function setWord(word) {
+    curL = layout(word); cur = word;
+    typedEl.innerHTML = ''; [...word].forEach((ch, i) => typedEl.appendChild(letter(ch, curL.xs[i], curL.full)));
+    typedEl.style.width = curL.full + 'px';
+    typedEl.setAttribute('aria-label', word);
+  }
+  async function retype(word) {
+    caret.classList.add('on', 'typing');
+    // delete
+    const cs = $$('.ch', typedEl);
+    for (let i = cs.length - 1; i >= 0; i--) {
+      cs[i].classList.add('out');
+      typedEl.style.width = (i ? curL.ws[i - 1] : 0) + 'px';
+      await wait(34);
+      setTimeout(() => cs[i].remove(), 260);
+    }
+    await wait(260);
+    // type
+    const L = layout(word);
+    typedEl.setAttribute('aria-label', word);
+    for (let i = 0; i < word.length; i++) {
+      const s = letter(word[i], L.xs[i], L.full);
+      s.classList.add('pre'); typedEl.appendChild(s);
+      typedEl.style.width = L.ws[i] + 'px';
+      requestAnimationFrame(() => requestAnimationFrame(() => s.classList.remove('pre')));
+      await wait(word[i] === ' ' ? 40 : 62);
+    }
+    cur = word; curL = L;
+    caret.classList.remove('typing');
+    await wait(1400);
+    caret.classList.remove('on');
+  }
+  setWord('fundraising');
+  function nextHero() {
+    heroIdx = (heroIdx + 1) % order.length;
+    const p = order[heroIdx];
+    retype(words[p]);
+    setTimeout(() => showApp(p), 420);
+    scheduleHero();
+  }
+  function scheduleHero() {
+    clearTimeout(cycleTimer);
+    if (!heroVisible || document.hidden || reduce) { heroRunning = false; return; }
+    heroRunning = true;
+    cycleTimer = setTimeout(nextHero, CYCLE);
+  }
+  new IntersectionObserver(([e]) => {
+    heroVisible = e.isIntersecting;
+    if (heroVisible && !heroRunning && started) scheduleHero();
+    if (!heroVisible) { clearTimeout(cycleTimer); heroRunning = false; }
+  }).observe($('#heroVisual'));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && started) scheduleHero(); else clearTimeout(cycleTimer); });
+
+  let started = false;
+  const loaded = new Promise(r => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })));
+  async function intro() {
+    try { await Promise.race([Promise.all([document.fonts.ready, loaded]), wait(4000)]); } catch (e) {}
+    try { await Promise.all($$('.hero img').map(i => i.decode().catch(() => {}))); } catch (e) {}
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await wait(120);
+    document.body.classList.remove('is-loading');
+    requestAnimationFrame(() => document.body.classList.add('is-ready'));
+    await wait(reduce ? 0 : 1250);
+    showApp('fr');
+    started = true;
+    scheduleHero();
+  }
+
+  /* =========================================================
+     LINE PULSES (pink light travelling along strokes)
+     ========================================================= */
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const groups = {};
+  function addPulses(shape, host, { dur = 4200, delay = 0, reverse = false, color = '#e55a7f', core = '#f27a99', width = 1, len = .1, group = 'x', op = 1 } = {}) {
+    const d = shape.getAttribute('d');
+    const layers = [{ L: len * 1.7, w: width, o: .25 * op, c: color }, { L: len, w: width, o: .55 * op, c: color }, { L: len * .45, w: width, o: op, c: core }];
+    layers.forEach(({ L, w, o, c }) => {
+      let el;
+      if (shape.tagName === 'line') {
+        el = document.createElementNS(SVGNS, 'line');
+        ['x1', 'y1', 'x2', 'y2'].forEach(a => el.setAttribute(a, shape.getAttribute(a)));
+      } else { el = document.createElementNS(SVGNS, 'path'); el.setAttribute('d', d); }
+      el.setAttribute('pathLength', '1');
+      el.setAttribute('class', 'pulse');
+      el.setAttribute('stroke', c); el.setAttribute('stroke-width', w); el.setAttribute('stroke-opacity', o);
+      el.setAttribute('stroke-dasharray', `${L} 3`);
+      host.appendChild(el);
+      if (reduce) { el.remove(); return; }
+      const a = L / 2 + .02, b = L / 2 - 1.02;
+      const an = el.animate([{ strokeDashoffset: reverse ? b : a }, { strokeDashoffset: reverse ? a : b }],
+        { duration: dur, delay, iterations: Infinity, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'both' });
+      (groups[group] = groups[group] || []).push(an);
+    });
+  }
+  // values: 4 lines flowing down into the Velora symbol
+  $$('#vLines path[data-pulse]').forEach((p, i) => addPulses(p, $('#vLines'), { dur: 5200 + i * 650, delay: i * 1300, len: .085, group: 'values' }));
+  // stage: short vertical runs that finish the journey into the symbol
+  $$('#sLines g:first-child path').forEach((p, i) => addPulses(p, $('#sLines .s-pulses'), { dur: 2300, delay: 600 + i * 420, len: .35, group: 'stage' }));
+  // products: the white gradient itself flows along the lines (SMIL in the SVG); here only the draw-in
+  $$('.pr-lines .vec path, .pr-lines .beam line').forEach((p, i) => {
+    p.classList.add('base'); p.setAttribute('pathLength', '1');
+    const host = p.ownerSVGElement, beam = p.tagName === 'line';
+    addPulses(p, host, { dur: beam ? 3400 : 6200 + i * 700, delay: 2200 + i * 900, color: '#ffffff', core: '#ffffff', width: beam ? 1.5 : 1, len: beam ? .07 : .09, group: 'products', op: .55 });
+    if (!beam) addPulses(p, host, { dur: 7400 + i * 500, delay: 5600 + i * 1100, color: '#ffffff', core: '#ffffff', width: 1, len: .06, group: 'products', op: .4 });
+  });
+  const setGroup = (g, on) => (groups[g] || []).forEach(a => (on ? a.play() : a.pause()));
+  new IntersectionObserver(([e]) => setGroup('values', e.isIntersecting)).observe($('#values'));
+  const jObs = new IntersectionObserver(([e]) => { setGroup('stage', e.isIntersecting); if (!e.isIntersecting) { setGroup('products', false); aur.set(false); } });
+  jObs.observe($('#journey'));
+
+  /* aurora: tiny canvas, upscaled by the browser = naturally soft. Blobs drift on layered sine paths */
+  const aur = (() => {
+    const cv = $('#aurCanvas'), cx = cv.getContext('2d'), CW = cv.width, CH = cv.height;
+    const cols = [[230, 89, 70], [229, 90, 127], [244, 167, 186], [229, 90, 127], [255, 195, 211], [230, 89, 70], [229, 90, 127]];
+    const blobs = cols.map((c, i) => ({ c, x: .1 + i * .14, sp: .6 + (i % 3) * .25, ph: i * 1.7, r: .55 + (i % 2) * .25, a: i === 4 ? .3 : .46 }));
+    let on = false, raf = 0, last = 0;
+    const draw = t => {
+      raf = requestAnimationFrame(draw);
+      if (t - last < 33) return; last = t;            // ~30 fps is plenty for a slow glow
+      const s = t / 1000;
+      cx.globalCompositeOperation = 'source-over';
+      cx.clearRect(0, 0, CW, CH);
+      cx.globalCompositeOperation = 'lighter';
+      blobs.forEach(b => {
+        const x = (b.x + .09 * Math.sin(s * .21 * b.sp + b.ph) + .05 * Math.sin(s * .53 * b.sp + b.ph * 2.3)) * CW;
+        const lift = .5 + .5 * Math.sin(s * .37 * b.sp + b.ph * 1.3);            // breathing upwards, like a flame
+        const y = CH * (1.05 - .18 * lift);
+        const rx = CH * b.r * (1.6 + .5 * Math.sin(s * .29 + b.ph));
+        const ry = CH * b.r * (.55 + .35 * lift);
+        const rot = .35 * Math.sin(s * .17 * b.sp + b.ph);
+        cx.save(); cx.translate(x, y); cx.rotate(rot); cx.scale(rx / ry, 1);
+        const g = cx.createRadialGradient(0, 0, 0, 0, 0, ry);
+        const [r, gg, bb] = b.c, a = b.a * (.75 + .25 * Math.sin(s * .45 * b.sp + b.ph));
+        g.addColorStop(0, `rgba(${r},${gg},${bb},${a})`); g.addColorStop(.55, `rgba(${r},${gg},${bb},${a * .45})`); g.addColorStop(1, `rgba(${r},${gg},${bb},0)`);
+        cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, ry, 0, Math.PI * 2); cx.fill(); cx.restore();
+      });
+    };
+    draw(0); cancelAnimationFrame(raf);
+    return { set(v) { if (v === on || reduce) return; on = v; v ? (raf = requestAnimationFrame(draw)) : cancelAnimationFrame(raf); } };
+  })();
+
+  /* static film-grain layer for the aurora (generated once) */
+  (() => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 160;
+    const cx = cv.getContext('2d'), im = cx.createImageData(160, 160);
+    for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = Math.random() * 26; }
+    cx.putImageData(im, 0, 0);
+    $('#aurNoise').style.backgroundImage = `url(${cv.toDataURL()})`;
+  })();
+
+  /* =========================================================
+     REVEALS (cards, headings)
+     ========================================================= */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -12% 0px' });
+  $$('.vcard').forEach(el => io.observe(el));
+
+  /* =========================================================
+     PRODUCTS (tabs, copy, visuals)
+     ========================================================= */
+  const ptabs = $('#ptabs'), tabs = $$('.pt', ptabs);
+  const prCopy = $('#prCopy'), pvStack = $('#pvStack'), products = $('#products');
+  prCopy.append($('#tpl-copy').content.cloneNode(true));
+  pvStack.append($('#tpl-visual').content.cloneNode(true));
+  $$('.mini-bars i', pvStack).forEach((b, j) => b.style.setProperty('--j', j));
+  const PORDER = ['fr', 'dm'];   // Fund Accounting, Grant Management, Mission Assistant: not designed yet, tabs disabled
+  const TAB_MS = 8000;
+  let active = 'fr', tabTimer = null, live = false, streamT = null;
+
+  function setStackHeight() {
+    const v = $(`.pv[data-p="${active}"]`, pvStack);
+    if (v) pvStack.style.setProperty('--ph', v.offsetHeight + 'px');
+  }
+  function setProduct(p, { replay = true } = {}) {
+    active = p;
+    tabs.forEach(t => { const on = t.dataset.p === p; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on); t.classList.remove('run'); });
+    $$('.pc', prCopy).forEach(c => c.classList.toggle('is-active', c.dataset.p === p));
+    $$('.pv', pvStack).forEach(v => v.classList.toggle('is-active', v.dataset.p === p));
+    setStackHeight();
+    if (replay) play($(`.pv[data-p="${p}"]`, pvStack), 200);
+    if (live) runTimer();
+  }
+  function runTimer() {
+    clearTimeout(tabTimer);
+    const t = tabs.find(x => x.dataset.p === active);
+    t.classList.remove('run'); void t.offsetWidth;
+    t.style.setProperty('--dur', TAB_MS + 'ms');
+    t.classList.add('run');
+    tabTimer = setTimeout(() => setProduct(PORDER[(PORDER.indexOf(active) + 1) % PORDER.length]), TAB_MS);
+  }
+  function setLive(on) {
+    if (on === live) return;
+    live = on;
+    products.classList.toggle('is-live', on);
+    clearTimeout(streamT);
+    if (on) streamT = setTimeout(() => setGroup('products', true), 2000); else setGroup('products', false);
+    ptabs.classList.toggle('is-live', on);
+    $$('.airy', products).forEach(a => a.parentElement.classList.toggle('is-in', on));
+    if (on) { setProduct(active); }
+    else { clearTimeout(tabTimer); tabs.forEach(t => t.classList.remove('run')); }
+  }
+  tabs.forEach(t => t.addEventListener('click', () => {
+    if (t.classList.contains('is-disabled')) return;
+    if (live) { setProduct(t.dataset.p); return; }
+    active = t.dataset.p;            // before products arrive: jump to the products state
+    const j = $('#journey'), top = j.getBoundingClientRect().top + scrollY;
+    lenis ? lenis.scrollTo(top + JOURNEY.E * Z) : scrollTo({ top: top + JOURNEY.E * Z, behavior: 'smooth' });
+  }));
+  setProduct('fr', { replay: false });
+
+  /* =========================================================
+     SCROLL ENGINE
+     ========================================================= */
+  const JOURNEY = { A: -140, B0: 260, B1: 1000, C0: 1000, C1: 1350, D0: 1380, D1: 2000, E: 2050 };
+  const heroVisual = $('#heroVisual'), vTitle = $('#vTitle'), values = $('#values');
+  const journey = $('#journey'), stage = $('#stage'), floatIcon = $('#floatIcon'), toolsTitle = $('#toolsTitle'), sLines = $('#sLines');
+  const combos = [[0, 1, 2, 3, 4], [0, 1, 3, 4], [0, 2], [1, 2, 3], [2, 3, 4], [0, 4], [0, 1, 2, 3, 4]];
+  let comboIdx = 0, comboTimer = null, inCombos = false;
+  function applyCombo(set) { tabs.forEach((t, i) => t.classList.toggle('is-off', !set.includes(i))); }
+  function startCombos() {
+    if (inCombos) return; inCombos = true;
+    const tick = () => { comboIdx = (comboIdx + 1) % combos.length; applyCombo(combos[comboIdx]); comboTimer = setTimeout(tick, 1500); };
+    comboTimer = setTimeout(tick, 700);
+  }
+  function stopCombos() { if (!inCombos) return; inCombos = false; clearTimeout(comboTimer); comboIdx = 0; applyCombo(combos[0]); }
+
+  let smoothD = null, lastY = scrollY;
+  const hdr = $('#hdr'), vcards = $$('.vcard');
+  // viewport y = s*(1+k) + b  (s = top of the values section). Title moves at 35% speed, cards at ~150%
+  const CARDS = [{ k: .5, b: 640 }, { k: .55, b: 800 }, { k: .5, b: 1060 }], CARD_TOP = [82.29, 210.29, 664];
+  function onScroll() {
+    /* header: hide on the way down, show on the way up */
+    const y = scrollY, dy = y - lastY;
+    if (Math.abs(dy) > 3) { hdr.classList.toggle('is-hidden', dy > 0 && y > 120); lastY = y; }
+
+    /* hero visual narrows to the 1200 container as it leaves */
+    const hv = rectOf(heroVisual);
+    const hp = easeIO(range(H - hv.bottom, 10, H - 220));
+    const hw = heroVisual.offsetWidth;
+    heroVisual.style.setProperty('--hs', (1 - hp * (1 - 1200 / hw)).toFixed(5));
+    heroVisual.style.setProperty('--hc', (1 - hp).toFixed(3));
+
+    /* values: title moves slower than the cards, each card at its own speed */
+    const vr = rectOf(values);
+    const ty = -50 - 0.65 * vr.top;                        // title: y = 420 + 0.35*s
+    vTitle.style.setProperty('--ty', ty.toFixed(1) + 'px');
+    const tc = vr.top + 470 + ty; // title centre in viewport
+    vTitle.style.setProperty('--to', clamp((tc - 120) / 160).toFixed(3));
+    vcards.forEach((c, i) => { const { k, b } = CARDS[i]; c.style.setProperty('--cy', (k * vr.top + b - CARD_TOP[i]).toFixed(1) + 'px'); });
+    if (tc < H * .74) vTitle.classList.add('is-in');
+    tick();
+  }
+
+  function tick() {
+    const target = -rectOf(journey).top;           // px scrolled inside the journey
+    if (smoothD === null || reduce || lenis) smoothD = target;   // Lenis already smooths the scroll
+    smoothD += (target - smoothD) * 0.18;
+    if (Math.abs(target - smoothD) < .1) smoothD = target;
+    renderJourney(smoothD);
+    if (smoothD !== target) requestAnimationFrame(tick);
+  }
+
+  function renderJourney(d) {
+    const J = JOURNEY;
+    /* line hand-off from the values section into the stage */
+    sLines.style.setProperty('--T', clamp(230 - Math.max(d, 0), 0, 230) + 'px');
+
+    /* A: title + icons appear */
+    const shown = d > J.A;
+    toolsTitle.classList.toggle('is-in', shown);
+    ptabs.classList.toggle('is-shown', shown);
+    floatIcon.classList.toggle('glow', d > -60);
+
+    /* B: icon sets change */
+    (d > J.B0 && d < J.B1) ? startCombos() : stopCombos();
+
+    /* C: title out, icons → labelled bar, symbol settles */
+    const c = easeIO(range(d, J.C0, J.C1));
+    ptabs.classList.toggle('mode-bar', c > .3);
+    ptabs.classList.toggle('mode-icons', c <= .3);
+    toolsTitle.style.setProperty('--tto', (1 - clamp(c * 1.7)).toFixed(3));
+    toolsTitle.style.setProperty('--tty', (-24 * c).toFixed(1) + 'px');
+    sLines.style.setProperty('--slo', (1 - clamp(c * 2)).toFixed(3));
+
+    /* D: dark products section rolls in under the symbol + bar */
+    const k = easeIO(range(d, J.D0, J.D1));
+    products.style.setProperty('--py', ((1 - k) * H).toFixed(1) + 'px');
+    const W = products.offsetWidth || 1440;
+    products.style.setProperty('--psx', (1 - (32 * (1 - k)) / W).toFixed(5));
+    $('.products-bg').style.borderRadius = (4 * (1 - k)).toFixed(2) + 'px';
+    ptabs.style.setProperty('--k', k.toFixed(3));
+    floatIcon.classList.toggle('glow-dark', k > .5);
+    aur.set(k > 0.02);
+
+    const size = lerp(112, 96, c);
+    const cy = lerp(lerp(285, 368, c), H / 2 + 14, k);
+    floatIcon.style.transform = `translateY(${(cy - size / 2).toFixed(1)}px) scale(${(size / 112).toFixed(4)})`;
+    const barH = c > .3 ? 52 : 64;
+    const by = lerp(556, H - 40 - 26, k) - barH / 2;
+    ptabs.style.transform = `translate(-50%, ${by.toFixed(1)}px)`;
+
+    /* E: products live */
+    if (k > .995) setLive(true); else if (k < .5) setLive(false);
+  }
+
+  if (window.Lenis && !reduce) {
+    lenis = new Lenis({ lerp: .085, wheelMultiplier: .9, smoothWheel: true });
+    lenis.on('scroll', onScroll);
+    const loop = t => { lenis.raf(t); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  } else addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('load', () => { setStackHeight(); onScroll(); });
+  onScroll();
+  intro();
+})();

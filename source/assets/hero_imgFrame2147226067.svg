@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="155" height="60" viewBox="0 0 155 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2147226067" opacity="0.4" clip-path="url(#clip0_0_167)">
+<g id="Blush" filter="url(#filter0_f_0_167)">
+<path d="M89.1401 60.0458C89.1401 101.492 130.98 231 96.1479 231C61.3153 231 -37 101.492 -37 60.0458C-37 18.5991 -8.76258 -15 26.07 -15C60.9027 -15 89.1401 18.5991 89.1401 60.0458Z" fill="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_167" x="-87" y="-65" width="247" height="346" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="25" result="effect1_foregroundBlur_0_167"/>
+</filter>
+<clipPath id="clip0_0_167">
+<rect width="155" height="60" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velora — Where nonprofit fundraising gets done</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+
+<!-- Product icon sprite (colour follows currentColor) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-fr" viewBox="0 0 27.9999 27.9999" fill="none"><path d="M25.6659 14.0009C25.6659 20.4438 20.4429 25.6668 14 25.6668C7.55712 25.6668 2.33412 20.4438 2.33412 14.0009C2.33412 7.55798 7.55712 2.33498 14 2.33498C20.4429 2.33498 25.6659 7.55798 25.6659 14.0009Z" stroke-width="2.91668" stroke="currentColor"/>
+<path d="M5.32354 21.7938L14.004 12.0932L22.6861 21.7938" stroke-width="2.91668" stroke="currentColor"/></symbol>
+<symbol id="i-dm" viewBox="0 0 28.0001 28.0001" fill="none"><path d="M14.0897 26.892C13.8464 26.8784 13.6288 26.8406 12.9367 26.6878C12.5423 26.6001 12.0104 26.4942 11.7565 26.4518C11.1263 26.3475 11.0311 26.3172 10.5098 26.0661C10.265 25.9466 10.0368 25.8392 9.99902 25.8256C9.58346 25.6713 8.76894 25.1359 8.67676 24.9559C8.50298 24.614 8.81428 24.4748 9.53661 24.5686C10.4554 24.6896 11.9424 24.6382 12.7765 24.4567C13.1589 24.3735 13.2435 24.3599 13.5608 24.3236C13.8479 24.2903 13.9658 24.2646 14.4388 24.1254C14.6096 24.0755 14.8786 23.9999 15.0357 23.9575C15.3213 23.8804 15.4891 23.8168 15.885 23.6368C15.9998 23.5839 16.222 23.4992 16.3791 23.4478C16.7146 23.3358 16.8688 23.2602 17.1393 23.0802C17.2481 23.0061 17.4793 22.8714 17.65 22.7822C17.9371 22.6309 18.3663 22.3738 18.7365 22.1303C18.8197 22.0758 19.1128 21.8383 19.3879 21.6024C19.6629 21.3649 20.0165 21.076 20.1722 20.958C20.4834 20.7235 20.5454 20.6615 21.0985 20.0413C21.6198 19.4559 21.715 19.3425 21.9447 19.043C22.6641 18.1021 23.273 17.8389 23.7143 18.2821C23.9349 18.5015 23.9636 18.7208 23.8564 19.3803C23.7279 20.1684 23.737 20.1396 23.4272 20.7507C23.3683 20.8642 23.2806 21.0684 23.2322 21.2045C22.9315 22.0274 21.5065 23.841 20.5681 24.5943C20.4442 24.6942 20.2658 24.8409 20.1722 24.918C20.0785 24.9952 19.8911 25.1313 19.7566 25.219C19.6206 25.3068 19.4166 25.4399 19.3032 25.5155C19.0539 25.6804 19.0101 25.7031 18.7124 25.815C18.395 25.936 18.3074 25.9754 18.0308 26.1281C17.7271 26.296 17.5412 26.3565 17.0833 26.4412C16.8808 26.4791 16.562 26.5517 16.3746 26.6016C15.9213 26.7256 15.8351 26.7453 15.5148 26.7891C14.9979 26.8602 14.3602 26.9071 14.0897 26.892ZM10.3118 23.5052C10.2393 23.5037 10.0308 23.4841 9.84791 23.4644C9.66657 23.4432 9.37794 23.4175 9.20718 23.4069C8.4788 23.3585 8.32315 23.3283 7.60082 23.0953C7.29405 22.997 6.92835 22.8866 6.78932 22.8488C6.19997 22.693 5.99596 22.5266 5.64538 21.9155C5.56679 21.7763 5.45195 21.5887 5.3915 21.498C5.24341 21.2771 5.16634 21.1183 5.06056 20.8173C5.0122 20.6766 4.89584 20.4089 4.80517 20.2213C4.5649 19.7312 4.54979 19.6722 4.42436 18.7465C4.22186 17.2657 4.36542 16.9087 5.06056 17.1598C5.16332 17.1976 5.43986 17.2944 5.67409 17.3746C5.90832 17.4547 6.22264 17.5727 6.37224 17.6362C6.94044 17.8737 7.44668 17.9509 8.56342 17.969C10.1441 17.9947 10.8166 17.9131 11.6673 17.5939C11.8457 17.5273 12.0693 17.4502 12.163 17.423C12.7478 17.2505 12.8763 17.1976 13.1861 17.01C13.2782 16.9556 13.4792 16.8421 13.6334 16.7589C14.4146 16.343 15.7157 15.1359 16.423 14.1708C16.831 13.6142 17.0259 13.2995 17.1498 12.9985C17.2375 12.7837 17.3433 12.5735 17.4717 12.3557C17.6153 12.1106 17.6772 11.9382 17.7921 11.4678C17.848 11.2378 17.9402 10.902 17.9991 10.7205C18.12 10.3378 18.1608 10.1487 18.2137 9.71764C18.3618 8.52116 18.3316 7.73459 18.1049 6.8255C17.9387 6.15692 18.0021 5.97994 18.6504 5.3038C18.9708 4.97102 19.3667 4.50513 19.4936 4.31303C19.9621 3.60663 20.08 3.41907 20.1842 3.21335C20.5318 2.52813 20.9867 2.52964 21.4068 3.21486C21.4733 3.32377 21.6017 3.5189 21.6939 3.64898C21.7846 3.78058 21.9357 4.03168 22.0294 4.20714C22.1215 4.38261 22.2591 4.62917 22.3316 4.75169C22.4056 4.87724 22.5084 5.08749 22.5628 5.22514C22.7064 5.59271 22.7547 5.69708 22.9013 5.96633C23.0706 6.27793 23.134 6.47457 23.2141 6.95559C23.2942 7.42753 23.3259 7.56669 23.4589 8.00989C23.6131 8.53175 23.6297 8.63309 23.7037 9.57546C23.8337 11.1894 23.7536 12.1363 23.3728 13.4811C23.3214 13.6626 23.2489 13.9636 23.2126 14.1496C23.1144 14.6337 23.0706 14.7728 22.8922 15.1449C22.8046 15.3265 22.6913 15.5897 22.6399 15.7303C22.5084 16.0888 22.4721 16.1675 22.3074 16.4292C22.2288 16.5562 22.0943 16.7907 22.0097 16.951C21.9251 17.1114 21.7876 17.3337 21.7045 17.4457C21.6214 17.5576 21.4869 17.7542 21.4053 17.8813C21.2647 18.1021 20.9292 18.5665 20.6935 18.869C20.1842 19.5164 19.0403 20.6191 18.4253 21.0533C17.9492 21.3891 17.777 21.4995 17.5699 21.6039C17.4521 21.6613 17.2345 21.7839 17.0833 21.8761C16.769 22.0652 16.695 22.0985 16.2854 22.2316C16.086 22.2966 15.8835 22.3814 15.6719 22.4872C15.2941 22.6763 15.137 22.7338 14.6806 22.8503C14.4917 22.8987 14.1789 22.9879 13.987 23.0499C13.2571 23.2844 12.9518 23.3389 12.0028 23.4069C11.8517 23.4175 11.5117 23.4432 11.2472 23.4629C10.7078 23.5037 10.5053 23.5128 10.3118 23.5052ZM8.27177 16.8527C7.12329 16.7831 6.72737 16.6848 5.75569 16.2295C4.44249 15.6154 4.308 15.4157 4.51352 14.3992C4.57547 14.0876 4.63894 13.8955 4.79157 13.5567C4.85957 13.4054 4.96686 13.1165 5.03184 12.9123C5.16483 12.4994 5.22074 12.3768 5.40812 12.0925C5.47915 11.9836 5.59097 11.799 5.65746 11.6825C5.72396 11.5676 5.85996 11.3634 5.9597 11.2303C6.06094 11.0987 6.21206 10.8884 6.2982 10.7644C6.54603 10.4059 6.9616 9.93395 7.31823 9.6042C7.4361 9.49529 7.60082 9.34251 7.68544 9.26386C7.76855 9.1852 7.96954 9.01125 8.12972 8.8736C8.80672 8.30182 9.53812 7.46837 9.89929 6.8618C9.98391 6.71962 10.1214 6.50785 10.2061 6.38986C10.3617 6.17356 10.4403 6.02532 10.5838 5.68044C10.6262 5.57607 10.7244 5.3764 10.803 5.23573C10.9707 4.93169 11.0236 4.80312 11.152 4.36597C11.2064 4.18445 11.3077 3.891 11.3787 3.71403C11.6265 3.09082 11.687 2.83065 11.7746 2.04106C11.8442 1.41635 11.9288 1.24239 12.1978 1.16071C12.5106 1.06844 12.8188 1.21971 13.6545 1.87316C13.7905 1.97904 13.9976 2.12879 14.1184 2.20594C14.7123 2.59468 15.5707 3.57789 15.9439 4.30093C16.0255 4.45673 16.1449 4.67303 16.2114 4.78345C16.3973 5.089 16.4683 5.24178 16.5907 5.59725C16.6512 5.77876 16.7539 6.06011 16.8174 6.22196C17.0849 6.91172 17.1483 7.34736 17.1483 8.49847C17.1498 9.7237 17.0894 10.1654 16.8385 10.8234C16.7736 10.9898 16.6768 11.2711 16.6209 11.4481C16.491 11.8671 16.4411 11.9836 16.2371 12.3421C16.1434 12.5054 16.0286 12.7157 15.9817 12.811C15.8744 13.0242 15.7157 13.2617 15.2458 13.9046C14.8559 14.4386 13.9326 15.2584 13.3991 15.5428C13.2601 15.6169 13.0425 15.7439 12.9186 15.8241C12.6254 16.0132 12.5196 16.0661 12.2099 16.1735C12.0693 16.2219 11.7897 16.3414 11.5857 16.4382C11.0931 16.6757 11.0266 16.6924 10.2076 16.7922C9.73759 16.8482 8.7221 16.8799 8.27177 16.8527Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></symbol>
+<symbol id="i-fa" viewBox="0 0 28.1901 28.0001" fill="none"><path d="M15.3787 25.6306C14.9966 25.5186 14.7004 25.3759 14.4012 25.161C14.28 25.0736 14.0744 24.9401 13.9455 24.8649C13.815 24.7897 13.6033 24.6562 13.4744 24.5687C13.3455 24.4812 13.1322 24.3523 13.0002 24.2817C12.8698 24.2096 12.6964 24.1007 12.6166 24.0393C12.2713 23.7646 12.19 23.7078 11.9828 23.5958C11.8631 23.5298 11.6652 23.4101 11.5424 23.3288C11.4212 23.2475 11.2447 23.1355 11.1496 23.0802C11.0544 23.0234 10.8227 22.8761 10.6325 22.7518C10.4422 22.6291 10.2043 22.4802 10.1046 22.4219C10.0048 22.3636 9.81149 22.2332 9.67492 22.1334C9.53835 22.0322 9.31891 21.8879 9.18541 21.8112C9.05344 21.736 8.82787 21.5933 8.68516 21.4951C8.54245 21.3984 8.3491 21.2726 8.25396 21.2173C8.15882 21.1621 7.97929 21.0485 7.85653 20.9657C7.73223 20.8843 7.522 20.7554 7.38696 20.6802C7.14298 20.5437 6.99566 20.4393 6.73787 20.2199C6.64733 20.1416 6.5215 20.0634 6.34503 19.9759C5.79107 19.7028 5.31231 19.3606 5.22177 19.1734C5.05911 18.8434 5.3522 18.512 6.58442 17.6281C6.6903 17.5529 6.88825 17.4071 7.02636 17.3059C7.55576 16.913 7.81816 16.8102 8.23248 16.8302C8.56394 16.847 8.8156 16.9468 9.21303 17.2184C9.33886 17.3043 9.54142 17.4332 9.66264 17.5053C9.78234 17.5775 9.96801 17.6941 10.0754 17.7647C10.3685 17.9596 10.4115 17.9826 10.8151 18.1391C11.3061 18.3309 11.4089 18.334 11.4872 18.1621C11.5685 17.981 11.5225 17.6573 11.346 17.1678C11.2524 16.913 11.2018 16.712 11.0928 16.1979C11.056 16.0169 10.9716 15.7054 10.9071 15.5074C10.6954 14.8568 10.7383 14.6957 11.2064 14.3642C11.3122 14.289 11.4856 14.1632 11.5915 14.0819C11.6959 14.0021 11.8647 13.887 11.9659 13.8256C12.0657 13.7642 12.256 13.6384 12.3864 13.5478C12.5184 13.4573 12.7409 13.3131 12.879 13.2271C13.0171 13.1412 13.1966 13.0184 13.278 12.9525C13.6386 12.6578 13.8549 12.601 14.0713 12.7468C14.2048 12.8389 14.2708 12.9755 14.3613 13.3591C14.4089 13.557 14.4871 13.8056 14.5639 14.0067C14.7004 14.3627 14.7634 14.5729 14.8708 15.0225C14.9091 15.1852 14.9997 15.4844 15.0718 15.6854C15.2375 16.1488 15.282 16.3253 15.3802 16.913C15.483 17.5345 15.5183 17.6511 15.7178 18.044C15.9649 18.5304 15.9894 18.6133 16.0999 19.3283C16.1889 19.9099 16.2472 20.1401 16.4022 20.5314C16.5511 20.9012 16.5833 21.0132 16.6738 21.469C16.7567 21.8848 16.8027 22.0475 16.9408 22.4096C17.148 22.959 17.2784 23.6127 17.2784 24.1114C17.2784 24.5687 17.191 24.7083 16.6508 25.1257C16.0032 25.6275 15.7316 25.7349 15.3787 25.6306ZM19.3009 21.2097C19.2273 21.1774 19.1152 21.0654 19.0554 20.9611C18.9879 20.846 18.615 19.9145 18.5551 19.712C18.4431 19.336 18.3603 19.1043 18.2329 18.8112C18.0411 18.3677 18.0012 18.2174 18.0104 17.9596L18.0181 17.7524L18.0979 17.5897C18.1976 17.3872 18.3403 17.2368 18.6472 17.0097C18.77 16.9192 18.9817 16.7396 19.1168 16.6092C19.307 16.4266 19.4083 16.3468 19.5725 16.2501C20.3106 15.8128 20.5868 15.578 20.5868 15.3847C20.5868 15.1499 20.372 15.0639 19.6661 15.0133C19.3469 14.9903 19.1521 14.9642 18.8605 14.9074C18.3817 14.8123 18.3111 14.8031 17.7679 14.7555C16.9393 14.6834 16.8411 14.6143 16.5096 13.8701C16.1981 13.1704 16.1782 13.1166 16.0968 12.7407C16.0339 12.4476 16.0078 12.3693 15.882 12.0977C15.6534 11.6082 15.747 11.4149 16.2411 11.3596C16.4314 11.3381 18.1316 11.3658 18.5444 11.398C18.6871 11.4087 19.1751 11.4302 19.6278 11.4456C20.082 11.4609 20.5868 11.4855 20.7495 11.5023C20.9137 11.5177 21.2206 11.5438 21.4308 11.5591C21.9387 11.5975 21.9326 11.5975 22.4958 11.7064C22.7643 11.7586 23.1709 11.8231 23.3981 11.8491C23.6236 11.8752 23.8998 11.909 24.0119 11.9243C24.1223 11.9397 24.4108 11.9658 24.6517 11.9826C25.2717 12.0241 25.7812 12.1008 26.5622 12.2711C27.5151 12.4783 27.5136 12.4768 27.9402 13.2993C28.2041 13.8087 28.2394 13.9836 28.1366 14.2553C28.0568 14.4655 27.7683 14.8138 27.5075 15.0148C27.4154 15.087 27.2313 15.2327 27.0993 15.3402C26.9673 15.4476 26.7678 15.5995 26.6558 15.6793C26.5438 15.7591 26.3581 15.9018 26.243 15.9954C26.1279 16.089 25.9392 16.2332 25.8241 16.313C25.7075 16.3944 25.5264 16.5355 25.4205 16.6261C25.3162 16.7181 25.1597 16.8455 25.0753 16.9084C24.5796 17.2859 23.7249 17.981 23.1771 18.4567C23.1034 18.5212 22.9178 18.6593 22.7643 18.7636C22.6108 18.868 22.4175 19.0107 22.3331 19.0813C22.2487 19.1519 22.0968 19.27 21.997 19.3437C21.8973 19.4173 21.7454 19.5355 21.661 19.6061C21.5766 19.6767 21.4047 19.8117 21.2774 19.9069C21.1515 20.002 20.9566 20.1647 20.8462 20.2659C20.7357 20.3687 20.5454 20.5207 20.4242 20.6051C20.3029 20.6879 20.1081 20.8383 19.993 20.9396C19.6738 21.2173 19.485 21.291 19.3009 21.2097ZM1.6126 18.2358C1.19061 18.1176 0.771687 17.7432 0.650461 17.3764C0.518493 16.9805 0.66734 16.2179 0.989588 15.6455C1.20288 15.2696 1.25352 15.1299 1.34866 14.668C1.42079 14.3212 1.47756 14.1356 1.58037 13.9054C1.78907 13.4404 1.81976 13.3622 1.90416 13.0783C2.01157 12.7069 2.05607 12.5903 2.1773 12.3463C2.33228 12.0379 2.40901 11.8246 2.48881 11.4809C2.60543 10.9775 2.62077 10.9376 2.86169 10.5832C3.0489 10.3085 3.11182 10.1627 3.2177 9.76988C3.31437 9.4062 3.36194 9.28497 3.52767 8.98114C3.59826 8.84917 3.70567 8.62513 3.76552 8.48242C4.06168 7.77961 4.31641 7.40826 4.55119 7.33921C4.71538 7.29164 4.80131 7.31619 5.0898 7.49726C5.19568 7.56325 5.35067 7.64765 5.43507 7.68754C5.51946 7.72591 5.65757 7.79036 5.7435 7.83025C5.82944 7.87015 6.01358 7.9745 6.15322 8.0635C6.70104 8.4103 6.7793 8.48549 6.83761 8.72027L6.8683 8.84763L6.83914 8.99802C6.80078 9.19136 6.72559 9.34635 6.55526 9.5842C6.37112 9.83893 6.30207 9.99238 6.22074 10.3131C5.99209 11.2169 6.02585 11.4425 6.38339 11.4057C6.63352 11.3796 6.82994 11.2844 7.16753 11.0297C7.28262 10.9407 7.46676 10.8225 7.57571 10.7658C7.68466 10.709 7.91637 10.5694 8.08977 10.4573C9.09948 9.79903 9.29896 9.78982 10.1828 10.353C10.3378 10.4512 10.5787 10.5893 10.7199 10.6599C11.0238 10.8118 11.1695 10.9023 11.4672 11.1295C12.2007 11.688 12.1225 11.8599 10.8013 12.5934C10.6954 12.6532 10.5143 12.7729 10.3992 12.8604C10.1568 13.0461 10.0401 13.1182 9.74397 13.2655C9.62582 13.3253 9.40178 13.4588 9.24526 13.5617C8.51483 14.0512 8.25243 14.2169 7.99463 14.3535C7.71535 14.5023 7.61868 14.5683 7.32558 14.8107C7.2197 14.8982 7.07546 14.9903 6.89592 15.0839C6.74707 15.1606 6.54298 15.2834 6.44171 15.357C6.34043 15.4292 6.13787 15.5688 5.99056 15.6655C5.84171 15.7637 5.63762 15.9064 5.53481 15.9846C5.432 16.0644 5.28162 16.1657 5.19875 16.2118C4.84581 16.4097 4.7384 16.4803 4.49748 16.669C4.35937 16.7795 4.15375 16.9299 4.04327 17.0036C3.81462 17.1555 3.4356 17.4286 3.02128 17.7386C2.42896 18.1821 1.98242 18.3401 1.6126 18.2358ZM24.1162 10.1105C24.0318 10.0998 23.8431 10.0752 23.6942 10.0553C23.3536 10.0062 23.1142 9.98471 22.66 9.95709C21.9648 9.91719 21.8467 9.85274 21.4047 9.27883C21.1347 8.92743 21.0702 8.82615 20.9689 8.58063C20.7894 8.15097 20.4134 7.47118 20.2738 7.32386C20.0528 7.09062 19.8671 7.16427 19.6078 7.58933C19.5572 7.67373 19.4651 7.81951 19.4037 7.91312C19.2426 8.16017 19.172 8.3213 19.0615 8.69265C18.8774 9.3218 18.7193 9.51054 18.2559 9.65479C18.084 9.70849 18.0012 9.70849 16.3669 9.67934L15.2928 9.66092L15.1669 9.60108C14.8278 9.44149 14.8002 9.12845 15.0841 8.64354C15.2483 8.3658 15.2529 8.35506 15.3833 7.99291C15.5045 7.65685 15.5767 7.51108 15.7577 7.24561C15.9265 6.99855 15.9925 6.87272 16.0907 6.61185C16.2043 6.31109 16.2334 6.25124 16.3899 5.99191C16.4713 5.8584 16.5956 5.61135 16.6677 5.44409C16.7398 5.27683 16.858 5.03898 16.9301 4.91622C17.0974 4.63387 17.1434 4.5418 17.2401 4.30088C17.3567 4.00625 17.4395 3.8528 17.6237 3.5904C17.7956 3.34641 17.8723 3.20677 18.0104 2.8922C18.1117 2.66202 18.259 2.44258 18.4262 2.27532C18.8221 1.87635 19.0262 1.85487 20.0221 2.10499C20.5761 2.24463 20.6942 2.32596 20.9904 2.77557C21.0871 2.92289 21.239 3.13618 21.328 3.24974C21.417 3.36329 21.5413 3.53976 21.6042 3.64257C21.6671 3.74538 21.796 3.94641 21.8896 4.08911C21.9832 4.23182 22.1213 4.44666 22.195 4.56788C22.2687 4.69064 22.3807 4.86404 22.4421 4.95611C22.5034 5.04818 22.617 5.24307 22.6937 5.38731C22.8656 5.71263 22.8656 5.71263 23.0881 6.00572C23.2277 6.18986 23.3029 6.31569 23.418 6.55354C23.5009 6.72234 23.6374 6.96939 23.7234 7.09982C23.8078 7.23179 23.9397 7.46044 24.0149 7.60928C24.0901 7.7566 24.2175 7.98984 24.2988 8.12641C24.4722 8.41797 24.5643 8.59751 24.6441 8.79853C24.7269 9.00876 24.7883 9.12231 24.9141 9.30645C25.1796 9.69622 25.1735 9.93253 24.8942 10.0691L24.7883 10.1213L24.529 10.1243C24.3863 10.1274 24.2006 10.1197 24.1162 10.1105ZM12.2176 9.65172C12.0058 9.57653 11.8156 9.46297 11.5839 9.28037C11.412 9.14379 11.2631 9.04559 11.0314 8.91669C10.924 8.85684 10.7307 8.73101 10.6002 8.63741C10.4698 8.5438 10.2519 8.4057 10.1153 8.32897C9.98029 8.25224 9.74091 8.10647 9.58439 8.00519C9.4294 7.90391 9.21457 7.77348 9.10715 7.71517C8.99974 7.65839 8.85856 7.56939 8.79411 7.51875C8.72813 7.46811 8.61457 7.37911 8.54092 7.32079C8.41202 7.21798 8.32762 7.17195 7.89949 6.97093C7.78747 6.91875 7.62788 6.82822 7.54348 6.77144C7.45909 6.71313 7.27341 6.59804 7.13224 6.51518C6.98953 6.43231 6.76856 6.30035 6.64273 6.22055C6.50769 6.13615 6.28519 6.02106 6.10565 5.94434C5.788 5.80777 5.66064 5.73104 5.24172 5.42261C4.71692 5.03437 4.66628 4.92542 4.84735 4.55867C5.04223 4.16431 5.28469 3.87275 5.56704 3.68861C5.87701 3.48912 6.07189 3.44309 6.9972 3.36022C7.65397 3.30191 8.70358 3.18529 8.92454 3.14846C8.98746 3.13618 9.16546 3.10242 9.31738 3.07173C9.47083 3.04104 9.76853 2.99501 9.98029 2.96892C10.1905 2.9413 10.5097 2.89833 10.6892 2.87225C11.0053 2.82468 11.2309 2.80626 11.9552 2.76637C12.1455 2.75562 12.4954 2.72493 12.7332 2.69885C13.1936 2.64821 13.5235 2.62673 14.4687 2.59143C15.3465 2.55767 15.483 2.57455 15.6227 2.73261C15.7454 2.87378 15.7301 3.05485 15.5598 3.42007C15.5015 3.54897 15.4109 3.7638 15.3603 3.8973C15.1025 4.57862 14.8524 4.75509 13.97 4.87478C13.812 4.89627 13.5649 4.93003 13.4237 4.95151C13.281 4.97299 12.9526 5.00368 12.6933 5.01903C12.0304 5.06046 11.8877 5.1065 11.8125 5.30291C11.7235 5.5423 11.8862 5.74792 12.3388 5.96736C12.7086 6.14536 13.301 6.50597 13.4345 6.63487C13.7982 6.98167 13.7414 7.68908 13.2764 8.60672C13.1843 8.78625 13.0693 9.03178 13.0171 9.153C12.8069 9.65018 12.589 9.78522 12.2176 9.65172Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></symbol>
+<symbol id="i-gm" viewBox="0 0 28.0001 28.0001" fill="none"><path d="M1.63807 10.4165C7.02107 7.56913 9.82072 6.50118 14.3476 7.82568C18.8744 9.14868 22.0634 6.8502 26.2501 6.34606" stroke-width="2.91668" stroke-linecap="round" stroke="currentColor"/>
+<path d="M1.63807 15.9875C7.02107 13.1401 9.82072 12.0721 14.3476 13.3966C18.8744 14.7211 22.0634 12.4212 26.2501 11.9185" stroke-width="2.91668" stroke-linecap="round" stroke="currentColor"/>
+<path d="M1.63807 21.5565C7.02107 18.7091 9.82072 17.6412 14.3476 18.9657C18.8744 20.2902 22.0634 17.9902 26.2501 17.4875" stroke-width="2.91668" stroke-linecap="round" stroke="currentColor"/></symbol>
+<symbol id="i-ma" viewBox="0 0 28.0001 28.0001" fill="none"><path d="M16.5099 3.88841L13.95 1.32857C13.7197 1.09821 13.3462 1.09821 13.1158 1.32857L10.556 3.88841C10.3256 4.11877 10.3256 4.49227 10.556 4.72263L13.1158 7.28247C13.3462 7.51283 13.7197 7.51283 13.95 7.28247L16.5099 4.72263C16.7402 4.49227 16.7402 4.11877 16.5099 3.88841Z" fill="currentColor"/>
+<path d="M5.64366 24.5001L13.8104 11.6667L21.9771 24.5001" stroke-width="2.91668" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol>
+</svg>
+
+<div class="page" id="page">
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="hdr-left" href="#" aria-label="Velora home"><img src="assets/hero_imgVeloraLogo.svg" width="96" height="15" alt="Velora"></a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-item" href="#">Platform<img src="assets/hero_imgIconChevronDown.svg" width="10" height="10" alt=""></a>
+      <a class="nav-item" href="#">Products<img src="assets/hero_imgIconChevronDown.svg" width="10" height="10" alt=""></a>
+      <a class="nav-item" href="#">Solutions<img src="assets/hero_imgIconChevronDown.svg" width="10" height="10" alt=""></a>
+      <a class="nav-item" href="#">Resources<img src="assets/hero_imgIconChevronDown.svg" width="10" height="10" alt=""></a>
+      <a class="nav-item" href="#">Partners<img src="assets/hero_imgIconChevronDown.svg" width="10" height="10" alt=""></a>
+    </nav>
+    <div class="hdr-right">
+      <a class="btn-primary" href="#">
+        <img class="btn-glow" src="assets/hero_imgContainer.webp" width="171" height="78" alt="">
+        <span class="btn-label">Book a demo</span>
+        <span class="btn-arrow"><img src="assets/hero_imgIconArrow.svg" width="24" height="24" alt=""></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-in">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="grid-lines"><i></i><i></i><i></i><i></i></div>
+      <div class="px px-outline" style="left:300px;top:-45px;width:147px;height:100px;--d:0"></div>
+      <div class="px px-grey" style="left:187px;top:1px;width:113px;height:41px;--d:1"></div>
+      <div class="px px-grey" style="left:130px;top:275px;width:99px;height:30px;--d:2"></div>
+      <div class="px px-grey" style="left:1182px;top:236px;width:111px;height:42px;--d:3"></div>
+      <div class="px px-blush" style="left:16px;top:304px;width:108px;height:78px;--d:4"><img src="assets/hero_imgPixelBlush.webp" alt=""></div>
+      <div class="px px-blush" style="left:1293px;top:167px;width:155px;height:69px;--d:5"><img src="assets/hero_imgPixelBlush1.webp" alt=""></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="badge-suite reveal-fade" style="--d:0">
+        <span class="badge-tile"><span class="bars5"><i style="--c:#5b3fd4;height:8px"></i><i style="--c:#8551cf;height:11px"></i><i style="--c:#2b587a;height:14px"></i><i style="--c:#45795a;height:11px"></i><i style="--c:#d6607f;height:8px"></i></span></span>
+        <span>Nonprofit operations suite</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="blind"><span class="blind-in" style="--d:1">Where nonprofit</span></span>
+        <span class="blind"><span class="blind-in line2" style="--d:2"><span class="typed" id="typed" aria-label="fundraising"></span><span class="caret" id="caret"></span><span class="serif-sp"> </span>gets done</span></span>
+      </h1>
+      <p class="hero-sub">
+        <span class="blind"><span class="blind-in" style="--d:3">Velora combines everything your nonprofit runs on into one integrated suite, helping</span></span>
+        <span class="blind"><span class="blind-in" style="--d:4">you raise more, save time, and gain clarity into what’s working.</span></span>
+      </p>
+      <div class="ctas reveal-fade" style="--d:5">
+        <a class="btn-primary" href="#">
+          <img class="btn-glow" src="assets/hero_imgContainer1.webp" width="171" height="78" alt="">
+          <span class="btn-label">Book a demo</span>
+          <span class="btn-arrow"><img src="assets/hero_imgIconArrowRight.svg" width="24" height="24" alt=""></span>
+        </a>
+        <a class="btn-secondary" href="#">Explore the suite</a>
+      </div>
+    </div>
+
+    <!-- Hero visual -->
+    <div class="hero-visual" id="heroVisual">
+      <div class="hv-bg" aria-hidden="true">
+        <img class="hv-grad" src="assets/hero_imgGradient1.webp" alt="">
+        <span class="hv-sheen hv-sheen-1"></span>
+        <span class="hv-sheen hv-sheen-2"></span>
+      </div>
+
+      <div class="browser" id="browser">
+        <div class="chrome"><img src="assets/hero_imgDots.svg" width="42" height="10" alt=""></div>
+        <div class="main">
+
+          <!-- ===== Fundraising app ===== -->
+          <div class="app app-fr" data-app="fr">
+            <div class="app-in">
+              <div class="topbar u">
+                <div class="lockup"><span class="plogo" style="--pc:#5b3fd4"><img src="assets/hero_imgProduct.svg" width="15.4" height="15.4" alt=""></span><span class="lockup-name">Fundraising</span></div>
+                <span class="sp"></span>
+                <span class="chip-live"><img src="assets/hero_imgDot.svg" width="5" height="5" alt="">Live</span>
+                <span class="chip-btn">View your site<img src="assets/hero_imgIconArrowSquareOut.svg" width="8" height="8" alt=""></span>
+              </div>
+              <div class="card goal u">
+                <div class="goal-line">
+                  <span class="goal-amt" data-count="38320" data-prefix="$" id="frAmount">$38,420</span>
+                  <span class="goal-of">raised out of $50,000</span>
+                  <span class="sp"></span>
+                  <span class="goal-left">18 days left</span>
+                </div>
+                <div class="prog prog-fr"><i class="gx" id="frProg" style="--w:576.4px"></i></div>
+              </div>
+              <div class="stats">
+                <div class="card stat u"><div class="stat-lb"><img src="assets/hero_imgIconUsers.svg" width="9" height="9" alt="">TOTAL DONORS</div><div class="stat-val"><b data-count="411" id="frDonors">412</b><span class="pill-up">+8%</span></div><div class="stat-meta">86 new this month</div></div>
+                <div class="card stat u"><div class="stat-lb"><img src="assets/hero_imgIconCurrencyDollar.svg" width="9" height="9" alt="">MEDIAN GIFT</div><div class="stat-val"><b data-count="50" data-prefix="$">$50</b></div><div class="stat-meta">Last 30 days</div></div>
+                <div class="card stat u"><div class="stat-lb"><img src="assets/hero_imgIconCoins.svg" width="9" height="9" alt="">AVERAGE GIFT</div><div class="stat-val"><b data-count="93" data-prefix="$">$93</b><span class="pill-up">+3%</span></div><div class="stat-meta">Last 30 days</div></div>
+                <div class="card stat u"><div class="stat-lb"><img src="assets/hero_imgIconTicket.svg" width="9" height="9" alt="">TICKETS SOLD</div><div class="stat-val"><b data-count="148">148</b></div><div class="stat-meta">of 200 for Gala night</div></div>
+              </div>
+              <div class="fr-row">
+                <div class="card donations u">
+                  <div class="don-head">
+                    <div class="seg"><span class="seg-on">Donations</span><span>Signups</span></div>
+                    <span class="sp"></span>
+                    <span class="rng on">30 Days</span><span class="rng-sep">/</span><span class="rng">14 Days</span><span class="rng-sep">/</span><span class="rng">7 Days</span>
+                  </div>
+                  <div class="don-legend">
+                    <b>$38,420 in 30 days</b><span class="sp"></span>
+                    <span class="lg"><i style="background:#5b3fd4"></i>Online</span>
+                    <span class="lg"><i style="background:#cfc6f5"></i>Offline</span>
+                  </div>
+                  <div class="chart">
+                    <div class="yax"><span>$6k</span><span>$3k</span><span>$0</span></div>
+                    <div class="plot">
+                      <div class="bars" id="frBars">
+                        <span class="gl" style="top:0"></span><span class="gl" style="top:98.75px"></span><span class="gl" style="top:197.5px"></span>
+                        <span class="day"><i class="on" style="height:17.117px"></i><i class="off" style="height:3.95px"></i></span><span class="day"><i class="on" style="height:20.079px"></i><i class="off" style="height:2.963px"></i></span><span class="day"><i class="on" style="height:15.8px"></i><i class="off" style="height:4.938px"></i></span><span class="day"><i class="on" style="height:23.042px"></i><i class="off" style="height:2.633px"></i></span><span class="day"><i class="on" style="height:21.396px"></i><i class="off" style="height:3.621px"></i></span><span class="day"><i class="on" style="height:19.421px"></i><i class="off" style="height:4.608px"></i></span><span class="day"><i class="on" style="height:23.7px"></i><i class="off" style="height:3.292px"></i></span><span class="day"><i class="on" style="height:22.383px"></i><i class="off" style="height:5.267px"></i></span><span class="day"><i class="on" style="height:25.017px"></i><i class="off" style="height:2.963px"></i></span><span class="day"><i class="on" style="height:21.067px"></i><i class="off" style="height:4.279px"></i></span><span class="day"><i class="on" style="height:26.992px"></i><i class="off" style="height:3.95px"></i></span><span class="day"><i class="on" style="height:26.004px"></i><i class="off" style="height:5.925px"></i></span><span class="day"><i class="on" style="height:29.625px"></i><i class="off" style="height:4.608px"></i></span><span class="day"><i class="on" style="height:37.854px"></i><i class="off" style="height:7.242px"></i></span><span class="day"><i class="on" style="height:32.258px"></i><i class="off" style="height:5.267px"></i></span><span class="day"><i class="on" style="height:28.308px"></i><i class="off" style="height:4.938px"></i></span><span class="day"><i class="on" style="height:33.575px"></i><i class="off" style="height:6.254px"></i></span><span class="day"><i class="on" style="height:141.542px"></i><i class="off" style="height:29.625px"></i></span><span class="day"><i class="on" style="height:52.667px"></i><i class="off" style="height:8.558px"></i></span><span class="day"><i class="on" style="height:40.817px"></i><i class="off" style="height:6.583px"></i></span><span class="day"><i class="on" style="height:35.55px"></i><i class="off" style="height:5.925px"></i></span><span class="day"><i class="on" style="height:38.842px"></i><i class="off" style="height:6.912px"></i></span><span class="day"><i class="on" style="height:33.246px"></i><i class="off" style="height:5.596px"></i></span><span class="day"><i class="on" style="height:41.475px"></i><i class="off" style="height:7.9px"></i></span><span class="day"><i class="on" style="height:36.867px"></i><i class="off" style="height:6.254px"></i></span><span class="day"><i class="on" style="height:44.108px"></i><i class="off" style="height:7.571px"></i></span><span class="day"><i class="on" style="height:39.829px"></i><i class="off" style="height:6.583px"></i></span><span class="day"><i class="on" style="height:45.754px"></i><i class="off" style="height:8.558px"></i></span><span class="day"><i class="on" style="height:42.133px"></i><i class="off" style="height:7.242px"></i></span><span class="day"><i class="on" style="height:47.729px"></i><i class="off" style="height:8.229px"></i></span>
+                      </div>
+                      <div class="xax"><span>Nov 14</span><span>Nov 21</span><span>Nov 28</span><span>Dec 5</span><span>Dec 13</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="side">
+                  <div class="card recent u">
+                    <div class="tabs-mini"><span class="on">New</span><span>New Regular</span><span>Failed</span></div>
+                    <div class="gift"><span class="av">JS</span><span class="gift-t"><b>John Smith</b><small>14m ago</small></span><span class="ok">OK</span><b class="amt">$100</b></div>
+                    <div class="gift"><span class="av">EJ</span><span class="gift-t"><b>Emily Johnson</b><small>1h ago</small></span><span class="ok">OK</span><b class="amt">$50</b></div>
+                    <div class="gift last"><span class="av">MB</span><span class="gift-t"><b>Michael Brown</b><small>3h ago</small></span><span class="ok">OK</span><b class="amt">$75</b></div>
+                  </div>
+                  <div class="card parts u">
+                    <div class="parts-head"><img src="assets/hero_imgIconUsers.svg" width="9" height="9" alt=""><span class="stat-lb-t">PARTICIPANTS</span><span class="sp"></span><b data-count="64">64</b></div>
+                    <div class="parts-stats"><div><small>Active profiles</small><b data-count="48">48</b></div><div><small>Activation rate</small><b data-count="75" data-suffix="%">75%</b></div></div>
+                  </div>
+                </div>
+              </div>
+              <span class="launcher"><img src="assets/hero_imgProduct1.svg" width="16" height="16" alt=""></span>
+            </div>
+          </div>
+
+          <!-- ===== Donor Management app ===== -->
+          <div class="app app-dm" data-app="dm">
+            <div class="app-in">
+              <div class="topbar u">
+                <div class="lockup"><span class="plogo" style="--pc:#8551cf"><img src="assets/dm_Product.svg" width="15.4" height="15.4" alt=""></span><span class="lockup-name">Donor Management</span></div>
+                <span class="sp"></span>
+                <img src="assets/dm_Search.svg" width="10" height="10" alt="">
+                <img src="assets/dm_Envelope.svg" width="10" height="10" alt="">
+                <img src="assets/dm_Bell.svg" width="10.5" height="10" alt="" style="margin-right:-.5px">
+                <img src="assets/dm_Question.svg" width="10" height="10" alt="">
+                <span class="org">Hope Animal Rescue<img src="assets/dm_CaretDown.svg" width="8" height="8" alt=""></span>
+              </div>
+              <div class="stats">
+                <div class="card stat u"><div class="stat-lb"><img src="assets/dm_HandHeart.svg" width="9" height="9" alt="">NEW DONATIONS</div><div class="stat-val"><b data-count="127" id="dmDon">128</b><span class="pill-up">+12%</span></div><div class="stat-meta">Last 30 days</div></div>
+                <div class="card stat u"><div class="stat-lb"><img src="assets/dm_Dollar.svg" width="9" height="9" alt="">NEW REVENUE</div><div class="stat-val"><b data-count="24760" data-prefix="$" id="dmRev">$24,860</b><span class="pill-up">+9%</span></div><div class="stat-meta">Last 30 days</div></div>
+                <div class="card stat u"><div class="stat-lb"><img src="assets/dm_Users.svg" width="9" height="9" alt="">NEW CONTACTS</div><div class="stat-val"><b data-count="46">46</b><span class="pill-up">+4%</span></div><div class="stat-meta">Last 30 days</div></div>
+              </div>
+              <div class="dm-row">
+                <div class="card goals u">
+                  <div class="goals-head"><b>Donation Goals</b><span class="sp"></span><span class="add">+ Add goal</span></div>
+                  <div class="goalx"><div class="goalx-l"><b>Year-end appeal</b><span class="sp"></span><span class="pct">77%</span></div><div class="prog prog-dm"><i class="gx" style="--w:172.865px"></i></div><small>$38,420 of $50,000</small></div>
+                  <div class="goalx"><div class="goalx-l"><b>Monthly donors</b><span class="sp"></span><span class="pct">72%</span></div><div class="prog prog-dm"><i class="gx" style="--w:161.64px"></i></div><small>86 of 120</small></div>
+                  <div class="goalx"><div class="goalx-l"><b>Gala night</b><span class="sp"></span><span class="pct">84%</span></div><div class="prog prog-dm"><i class="gx" style="--w:188.58px"></i></div><small>$12,600 of $15,000</small></div>
+                  <div class="goalx last"><div class="goalx-l"><b>Major gifts</b><span class="sp"></span><span class="pct">64%</span></div><div class="prog prog-dm"><i class="gx" style="--w:143.68px"></i></div><small>$64,000 of $100,000</small></div>
+                </div>
+                <div class="card tracker u">
+                  <div class="tr-head"><b>Donation Tracker</b><span class="sp"></span><span class="chip-btn">Add donation</span></div>
+                  <div class="tr-row tr-th"><span class="c-d">DONOR</span><span class="c-c">CAMPAIGN</span><span class="c-t">DATE</span><span class="c-a">AMOUNT</span></div>
+                  <div class="tr-body" id="dmRows">
+                    <div class="tr-row tr-new" id="dmNewRow"><span class="c-d"><span class="av">JS</span><b>John Smith</b><span class="new">NEW</span></span><span class="c-c">Year-end appeal</span><span class="c-t">Dec 13</span><b class="c-a">$100</b></div>
+                    <div class="tr-row"><span class="c-d"><span class="av">EJ</span><b>Emily Johnson</b></span><span class="c-c">Monthly giving</span><span class="c-t">Dec 13</span><b class="c-a">$50</b></div><div class="tr-row"><span class="c-d"><span class="av">MB</span><b>Michael Brown</b></span><span class="c-c">Gala night</span><span class="c-t">Dec 12</span><b class="c-a">$75</b></div><div class="tr-row"><span class="c-d"><span class="av">SM</span><b>Sarah Miller</b></span><span class="c-c">Year-end appeal</span><span class="c-t">Dec 12</span><b class="c-a">$25</b></div><div class="tr-row"><span class="c-d"><span class="av">DW</span><b>David Wilson</b></span><span class="c-c">General fund</span><span class="c-t">Dec 11</span><b class="c-a">$500</b></div><div class="tr-row"><span class="c-d"><span class="av">JD</span><b>Jessica Davis</b></span><span class="c-c">Year-end appeal</span><span class="c-t">Dec 11</span><b class="c-a">$40</b></div><div class="tr-row"><span class="c-d"><span class="av">DM</span><b>Daniel Moore</b></span><span class="c-c">Monthly giving</span><span class="c-t">Dec 10</span><b class="c-a">$150</b></div><div class="tr-row"><span class="c-d"><span class="av">OC</span><b>Olivia Clark</b></span><span class="c-c">Gala night</span><span class="c-t">Dec 10</span><b class="c-a">$20</b></div><div class="tr-row"><span class="c-d"><span class="av">RL</span><b>Ryan Lewis</b></span><span class="c-c">Year-end appeal</span><span class="c-t">Dec 9</span><b class="c-a">$250</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- notifications -->
+      <div class="notif" data-notif="fr">
+        <span class="nlogo" style="--pc:#5b3fd4"><img src="assets/hero_imgProduct2.svg" width="21" height="21" alt=""></span>
+        <span class="ntext"><b>New gift</b><small>John Smith gave $100 to the Year-end appeal.</small></span>
+      </div>
+      <div class="notif" data-notif="dm">
+        <span class="nlogo" style="--pc:#8551cf"><img src="assets/dm_Product1.svg" width="21" height="21" alt=""></span>
+        <span class="ntext"><b>Donor came back</b><small>John Smith gave again, six months after his first gift.</small></span>
+      </div>
+
+      <div class="hv-cells" aria-hidden="true">
+        <span class="cell" style="left:168px;top:520px;width:95px;height:35px;opacity:.2"></span>
+        <span class="cell" style="left:-12px;top:394px;width:130px;height:76px;opacity:.1"></span>
+        <span class="cell cell-outline" style="left:1222px;top:455px;width:101px;height:100px;opacity:.2"></span>
+        <span class="cell-blush" style="left:1322px;top:395px;width:155px;height:60px"><img src="assets/hero_imgFrame2147226067.webp" alt=""></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOGO MARQUEE ============ -->
+<section class="logos">
+  <div class="logos-in">
+    <p class="logos-title">Trusted by<br>15,000 nonprofits</p>
+    <div class="strip">
+      <div class="strip-track">
+        <div class="logo-slot"><img src="assets/logo_1067.png" width="108.319" height="57.77" alt="" style="width:108.319px;height:57.77px"></div><div class="logo-slot"><img src="assets/logo_1060.png" width="142.957" height="76.244" alt="" style="width:142.957px;height:76.244px"></div><div class="logo-slot"><img src="assets/logo_1061.png" width="91.595" height="48.851" alt="" style="width:91.595px;height:48.851px"></div><div class="logo-slot"><img src="assets/logo_1062.png" width="129.437" height="68.425" alt="" style="width:129.437px;height:68.425px"></div><div class="logo-slot"><img src="assets/logo_1064.png" width="98.83" height="52.709" alt="" style="width:98.83px;height:52.709px"></div><div class="logo-slot"><img src="assets/logo_1066.png" width="147.459" height="65.781" alt="" style="width:147.459px;height:65.781px"></div><div class="logo-slot"><img src="assets/logo_1067.png" width="108.319" height="57.77" alt="" style="width:108.319px;height:57.77px"></div><div class="logo-slot"><img src="assets/logo_1060.png" width="142.957" height="76.244" alt="" style="width:142.957px;height:76.244px"></div><div class="logo-slot"><img src="assets/logo_1061.png" width="91.595" height="48.851" alt="" style="width:91.595px;height:48.851px"></div><div class="logo-slot"><img src="assets/logo_1062.png" width="129.437" height="68.425" alt="" style="width:129.437px;height:68.425px"></div><div class="logo-slot"><img src="assets/logo_1064.png" width="98.83" height="52.709" alt="" style="width:98.83px;height:52.709px"></div><div class="logo-slot"><img src="assets/logo_1066.png" width="147.459" height="65.781" alt="" style="width:147.459px;height:65.781px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUES ============ -->
+<section class="values" id="values">
+  <div class="values-in">
+    <div class="v-px" aria-hidden="true">
+      <span class="px px-grey s" style="left:185px;top:255px;width:113px;height:41px"></span>
+      <span class="px px-grey s" style="left:122px;top:554px;width:95px;height:30px"></span>
+      <span class="px px-grey s" style="left:1219px;top:597px;width:111px;height:68px"></span>
+      <span class="px px-grey s" style="left:220px;top:1101px;width:110px;height:48px"></span>
+      <span class="px px-blush s" style="left:0;top:584px;width:108px;height:78px"><img src="assets/val_PixelBlush.webp" alt=""></span>
+      <span class="px px-blush s" style="left:1293px;top:276px;width:155px;height:60px"><img src="assets/val_PixelBlush1.webp" alt=""></span>
+      <span class="px px-blush s" style="left:1293px;top:1116px;width:155px;height:60px"><img src="assets/val_PixelBlush1.webp" alt=""></span>
+    </div>
+
+    <svg class="v-lines" id="vLines" width="1103" height="1139" viewBox="0 0 1103 1139" fill="none" aria-hidden="true">
+      <g stroke="#181818" stroke-opacity=".1">
+        <path data-pulse d="M367.5 5V889.034C367.5 894.872 370.68 900.247 375.797 903.058L535.203 990.624C540.32 993.435 543.5 998.81 543.5 1004.65V1138.5"/>
+        <path data-pulse d="M0.5 0V743.777C0.5 752.547 5.28372 760.618 12.9768 764.829L522.262 1043.59C526.108 1045.69 528.5 1049.73 528.5 1054.11V1138.5"/>
+        <path data-pulse d="M735.5 5V889.034C735.5 894.872 732.32 900.247 727.203 903.058L567.797 990.624C562.68 993.435 559.5 998.81 559.5 1004.65V1138.5"/>
+        <path data-pulse d="M1102.5 0V743.777C1102.5 752.547 1097.72 760.618 1090.02 764.829L580.738 1043.59C576.892 1045.69 574.5 1049.73 574.5 1054.11V1138.5"/>
+      </g>
+    </svg>
+    <div class="v-fade v-fade-1"></div><div class="v-fade v-fade-2"></div>
+
+    <div class="v-title" id="vTitle">
+      <h2 class="h2 airy"><span>Built to help you do </span><span class="serif-grad3">more good</span></h2>
+      <p class="v-sub airy" style="--d:1">At a nonprofit, every dollar and hour counts. Velora combines the key functions of your nonprofit, takes the busywork off your plate, and helps you get back to the work that matters most.</p>
+    </div>
+
+    <article class="vcard" style="left:211px;top:82.29px;--n:0">
+      <span class="vcard-n">/01</span>
+      <div class="vcard-b"><h3>Raise more, and keep it coming back</h3><p>Reach <mark>new donors</mark>, win more grants, and turn first gifts into repeat giving.</p></div>
+    </article>
+    <article class="vcard" style="left:980px;top:210.29px;--n:1">
+      <span class="vcard-n">/02</span>
+      <div class="vcard-b"><h3>Know what's working and what to do next</h3><p style="width:240px">Track <mark>first gift to final fund</mark> to see what's working, what's at risk, and where your money will go.</p></div>
+    </article>
+    <article class="vcard" style="left:429px;top:664px;--n:2">
+      <span class="vcard-n">/03</span>
+      <div class="vcard-b"><h3>Make every hour count</h3><p>Let AI take the <mark>busywork off your plate.</mark><br>It handles the data entry, receipts and first drafts, so your team spends more time on what matters most.</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ JOURNEY: tools → products (pinned) ============ -->
+<section class="journey" id="journey">
+  <div class="stage" id="stage">
+    <div class="stage-bg"></div>
+    <div class="stage-in">
+      <div class="s-px" aria-hidden="true">
+        <span class="px px-grey s" style="left:122px;top:234px;width:95px;height:30px"></span>
+        <span class="px px-grey s" style="left:1219px;top:277px;width:111px;height:68px"></span>
+        <span class="px px-blush s" style="left:0;top:264px;width:108px;height:78px"><img src="assets/val_PixelBlush.webp" alt=""></span>
+      </div>
+      <svg class="s-lines" id="sLines" width="1440" height="230" viewBox="0 0 1440 230" fill="none" aria-hidden="true">
+        <g stroke="#181818" stroke-opacity=".1"><path d="M697.5 0V230"/><path d="M712.5 0V230"/><path d="M728.5 0V230"/><path d="M743.5 0V230"/></g>
+        <g class="s-pulses"></g>
+      </svg>
+      <div class="tools-title" id="toolsTitle">
+        <h2 class="h3 airy"><span>Start with the tools you </span><span class="serif-grad3 s55">need now</span></h2>
+        <p class="t-sub airy" style="--d:1">Add more as your nonprofit grows. Each product works on its own.</p>
+      </div>
+    </div>
+
+    <!-- dark products panel -->
+    <div class="products" id="products">
+      <div class="products-bg">
+        <div class="aurora" aria-hidden="true">
+                    <canvas class="aur-canvas" id="aurCanvas" width="240" height="90"></canvas>
+          <span class="aur-noise" id="aurNoise"></span>
+        </div>
+      </div>
+      <div class="products-in">
+        <div class="pr-lines" aria-hidden="true">
+          <div class="vec v90"><div class="vec-r"><svg overflow="visible" width="213.5" height="825.75" viewBox="0 0 213.5 825.75" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path data-flow opacity="0.6" d="M0.5 -900L0.5 1.71929e-08L0.500007 193.919C0.500007 199.279 3.18356 204.282 7.6483 207.247L58.8518 241.253C63.3165 244.218 66.0001 249.221 66.0001 254.581L65.9998 549.787C65.9998 555.901 69.4839 561.48 74.9774 564.164L204.022 627.197C209.516 629.88 213 635.459 213 641.573L213 825.75" stroke="url(#paint0_linear_0_124)"/>
+<defs>
+<linearGradient id="paint0_linear_0_124" x1="147.832" y1="911.208" x2="147.833" y2="-362.981" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="0.25" stop-color="white" stop-opacity="0.24"/>
+<stop offset="0.375" stop-color="white" stop-opacity="0"/>
+<stop offset="0.5" stop-color="white" stop-opacity="0.24"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
+</div></div>
+          <div class="vec v92"><div class="vec-r"><svg overflow="visible" width="213.5" height="821.25" viewBox="0 0 213.5 821.25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path data-flow opacity="0.6" d="M0.5 -900L0.5 1.61723e-07L0.500065 199.419C0.500066 204.779 3.18362 209.782 7.64836 212.747L58.8518 246.753C63.3166 249.718 66.0001 254.721 66.0001 260.081L65.9999 545.287C65.9999 551.401 69.484 556.98 74.9775 559.664L204.022 622.697C209.516 625.38 213 630.959 213 637.073L213 821.25" stroke="url(#paint0_linear_0_110)"/>
+<defs>
+<linearGradient id="paint0_linear_0_110" x1="147.832" y1="906.708" x2="147.833" y2="-367.481" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="0.25" stop-color="white" stop-opacity="0.24"/>
+<stop offset="0.375" stop-color="white" stop-opacity="0"/>
+<stop offset="0.5" stop-color="white" stop-opacity="0.24"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
+</div></div>
+          <div class="vec v91"><div class="vec-r"><svg overflow="visible" width="296.001" height="767.75" viewBox="0 0 296.001 767.75" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path data-flow opacity="0.6" d="M0.5 -900L0.5 1.68193e-10L0.5 191.03C0.5 196.602 3.39895 201.773 8.15268 204.68L108.848 266.258C113.602 269.165 116.501 274.336 116.501 279.908L116.501 530.584C116.501 536.462 119.724 541.866 124.895 544.661L287.107 632.31C292.278 635.104 295.501 640.509 295.501 646.387V767.75" stroke="url(#paint0_linear_0_99)"/>
+<defs>
+<linearGradient id="paint0_linear_0_99" x1="205.999" y1="851.25" x2="206" y2="-393.749" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="0.25" stop-color="white" stop-opacity="0.24"/>
+<stop offset="0.375" stop-color="white" stop-opacity="0"/>
+<stop offset="0.5" stop-color="white" stop-opacity="0.24"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
+</div></div>
+          <div class="vec v93"><div class="vec-r"><svg overflow="visible" width="296.001" height="767.75" viewBox="0 0 296.001 767.75" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path data-flow opacity="0.6" d="M0.5 -900L0.5 1.68193e-10L0.5 191.03C0.5 196.602 3.39895 201.773 8.15268 204.68L108.848 266.258C113.602 269.165 116.501 274.336 116.501 279.908L116.501 530.584C116.501 536.462 119.724 541.866 124.895 544.661L287.107 632.31C292.278 635.104 295.501 640.509 295.501 646.387V767.75" stroke="url(#paint0_linear_0_90)"/>
+<defs>
+<linearGradient id="paint0_linear_0_90" x1="205.999" y1="851.25" x2="206" y2="-393.749" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="0.25" stop-color="white" stop-opacity="0.24"/>
+<stop offset="0.375" stop-color="white" stop-opacity="0"/>
+<stop offset="0.5" stop-color="white" stop-opacity="0.24"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
+</div></div>
+          <div class="beam"><svg overflow="visible" width="768" height="21" viewBox="0 0 768 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2147226209">
+<line id="Main beam" x1="10" y1="10.25" x2="2600" y2="10.2499" stroke-width="1.5" stroke="url(#paint0_linear_0_50)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_50" x1="-336" y1="11.5" x2="1104" y2="11.4999" gradientUnits="userSpaceOnUse">
+<stop offset="0.283261" stop-color="white" stop-opacity="0.04"/>
+<stop offset="0.433216" stop-color="white" stop-opacity="0.32"/>
+<stop offset="0.578784" stop-color="white" stop-opacity="0.32"/>
+<stop offset="0.659656" stop-color="white" stop-opacity="0.04"/>
+</linearGradient>
+<clipPath id="clip0_0_50">
+<rect width="768" height="21" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+</div>
+        </div>
+        <div class="pr-title">
+          <h2 class="h3 inv airy"><span>Products that power your </span><span class="serif-grad3 s55">nonprofit</span></h2>
+          <p class="t-sub inv airy" style="--d:1">Tools made for every area of your nonprofit.</p>
+        </div>
+        <div class="pr-copy" id="prCopy"></div>
+        <div class="pr-visual" id="prVisual"><div class="pv-stack" id="pvStack"></div></div>
+      </div>
+    </div>
+
+    <!-- floating elements shared by both states -->
+    <div class="float-icon" id="floatIcon"><img src="assets/val_VeloraMark.svg" alt="Velora"></div>
+    <div class="ptabs mode-icons" id="ptabs" role="tablist" aria-label="Velora products">
+      <span class="ptabs-bg"></span>
+      <button class="pt" role="tab" data-p="fr" style="--pc:#5b3fd4"><span class="pt-bg"><span class="pt-prog"></span></span><span class="pt-ic"><svg><use href="#i-fr"/></svg></span><span class="pt-lb"><span>Fundraising</span></span></button>
+      <button class="pt" role="tab" data-p="dm" style="--pc:#8551cf"><span class="pt-bg"><span class="pt-prog"></span></span><span class="pt-ic"><svg><use href="#i-dm"/></svg></span><span class="pt-lb"><span>CRM</span></span></button>
+      <button class="pt is-disabled" role="tab" aria-disabled="true" tabindex="-1" data-p="fa" style="--pc:#2b587a"><span class="pt-bg"><span class="pt-prog"></span></span><span class="pt-ic"><svg><use href="#i-fa"/></svg></span><span class="pt-lb"><span>Fund Accounting</span></span></button>
+      <button class="pt is-disabled" role="tab" aria-disabled="true" tabindex="-1" data-p="gm" style="--pc:#45795a"><span class="pt-bg"><span class="pt-prog"></span></span><span class="pt-ic"><svg><use href="#i-gm"/></svg></span><span class="pt-lb"><span>Grant Management</span></span></button>
+      <button class="pt is-disabled" role="tab" aria-disabled="true" tabindex="-1" data-p="ma" style="--pc:#e55a7f"><span class="pt-bg"><span class="pt-prog"></span></span><span class="pt-ic"><svg><use href="#i-ma"/></svg></span><span class="pt-lb"><span>Mission Assistant</span></span></button>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- Product content (cloned into the products section by main.js) -->
+<!-- ===== Product copy ===== -->
+<template id="tpl-copy">
+  <div class="pc" data-p="fr">
+    <div class="pc-label"><span class="pc-logo" style="--pc:#5b3fd4"><img src="assets/pr_LogoGlyph.svg" width="12.49" height="12.49" alt=""></span><span>Fundraising</span></div>
+    <h3 class="pc-title">Run campaigns that convert more donors</h3>
+    <p class="pc-desc">Online giving, campaigns and donation forms that turn first-time supporters into recurring donors.</p>
+    <a class="btn-sec2" href="#"><span>Explore Fundraising</span><span class="btn-arrow2"><img src="assets/pr_ArrowRight.svg" width="16" height="16" alt=""></span></a>
+  </div>
+  <div class="pc" data-p="dm">
+    <div class="pc-label"><span class="pc-logo" style="--pc:#8551cf"><img src="assets/crm_Logo.svg" width="26.18" height="26.18" alt=""></span><span>CRM</span></div>
+    <h3 class="pc-title">Turn one-time donors into regular givers</h3>
+    <p class="pc-desc">Donor profiles, gift history and automated thank-yous in one place, so your team can focus on building relationships.</p>
+    <a class="btn-sec2" href="#"><span>Explore CRM</span><span class="btn-arrow2"><img src="assets/pr_ArrowRight.svg" width="16" height="16" alt=""></span></a>
+  </div>
+</template>
+
+<!-- ===== Product visuals ===== -->
+<template id="tpl-visual">
+  <!-- Fundraising (Figma 2355:11217) -->
+  <div class="pv pv-r4" data-p="fr">
+    <div class="pv-head u"><span class="pv-logo" style="background:#efebfc"><img src="assets/pr_Product.svg" width="22.4" height="22.4" alt=""></span><span class="pv-tt"><b>Year-end appeal</b><small>Campaign, Dec 1 to 31</small></span><span class="pv-live"><img src="assets/pr_Dot.svg" width="7" height="7" alt="">Live</span></div>
+    <div class="pv-raised u"><div class="pv-amt"><b data-count="248310" data-prefix="$">$248,310</b><small>of $300,000</small></div><div class="pv-prog" style="--t:#cfc6f5;--f:#5b3fd4"><i class="gx" style="--w:300.907px"></i></div><div class="pv-meta"><small>83% of goal</small><span class="sp"></span><small>18 days left</small></div></div>
+    <div class="pv-kpis u"><div><small>Donors</small><p><b data-count="1284">1,284</b><em>+8%</em></p></div><div><small>Avg. gift</small><p><b data-count="193" data-prefix="$">$193</b><em>+3%</em></p></div><div><small>Monthly</small><p><b data-count="312">312</b></p></div></div>
+    <div class="pv-list"><p class="pv-lh u">Recent gifts</p>
+      <div class="pv-li u"><span class="av26">MR</span><span class="pv-lt"><span class="pv-ln"><b>Maria Ruiz</b><span class="tag" style="--tb:#efebfc;--tc:#5b3fd4">Monthly</span></span><small>2m ago</small></span><b class="pv-la">$250</b></div>
+      <div class="pv-li last u"><span class="av26">JO</span><span class="pv-lt"><span class="pv-ln"><b>James Okafor</b></span><small>14m ago</small></span><b class="pv-la">$100</b></div>
+    </div>
+    <div class="pv-ma u"><div class="ma-card"><span class="ma-logo"><img src="assets/pr_Product1.svg" width="15.4" height="15.4" alt=""></span><span><small>Mission Assistant</small><b>38 donors usually give in December.</b></span></div></div>
+  </div>
+
+  <!-- CRM / Donor Management (Figma 2355:12936) -->
+  <div class="pv pv-r8" data-p="dm">
+    <div class="pv-head pv-head-crm u"><span class="av34">MR</span><span class="pv-tt"><b>Maria Ruiz</b><small>Donor since 2019</small></span><span class="tag tag-l">Monthly giver</span><span class="tag tag-l">Major donor</span></div>
+    <div class="pv-kpis crm-top u">
+      <div class="crm-life"><b data-count="12480" data-prefix="$">$12,480</b><p><small>lifetime giving</small><em>+24% vs last year</em></p></div>
+      <div class="crm-bars"><div class="mini-bars"><i style="height:14.167px"></i><i style="height:14.167px"></i><i style="height:14.167px"></i><i style="height:14.167px"></i><i style="height:34px"></i><i style="height:14.167px"></i><i style="height:14.167px"></i><i style="height:14.167px"></i><i style="height:14.167px"></i><i style="height:14.167px"></i><i style="height:14.167px"></i><i style="height:19.833px;background:#8551cf"></i></div><small>Last 12 months</small></div>
+    </div>
+    <div class="pv-kpis crm-k u"><div><small>Gifts</small><p><b data-count="38">38</b><em>+6</em></p></div><div><small>Avg. gift</small><p><b data-count="328" data-prefix="$">$328</b><em>+12%</em></p></div><div><small>Last gift</small><p><b>2 days</b></p></div></div>
+    <div class="pv-list crm-j"><p class="pv-lh u">Donor journey</p>
+      <div class="pv-li j u"><span class="jt"><img src="assets/crm_Envelope.svg" width="13" height="13" alt=""></span><span class="pv-ln"><b>Thank-you email sent</b><span class="tag" style="--tb:#f7f7f7;--tc:#6b6e78">Automated</span></span><span class="sp"></span><small class="d">2d</small></div>
+      <div class="pv-li j last u"><span class="jt"><img src="assets/crm_HandHeart.svg" width="13" height="13" alt=""></span><span class="pv-ln"><b>Monthly gift received</b><b>$250</b></span><span class="sp"></span><small class="d">2d</small></div>
+    </div>
+    <div class="pv-ma pb16 u"><div class="ma-card"><span class="ma-logo"><img src="assets/crm_Product.svg" width="15.4" height="15.4" alt=""></span><span><small>Mission Assistant</small><b>Maria is ready for a $300 monthly ask.</b></span></div></div>
+  </div>
+</template>
+
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1408" height="700" viewBox="0 0 1408 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Gradient" clip-path="url(#clip0_0_171)">
+<rect width="1408" height="700" fill="#E55A7F"/>
+<g id="Coral" filter="url(#filter0_fn_0_171)">
+<path d="M443.847 136.743C1457.76 949.279 258.448 840.761 49.7268 840.761C-158.995 840.761 -312 291.793 -312 136.743C-312 -18.307 -142.798 -144 65.9235 -144C274.645 -144 443.847 -18.307 443.847 136.743Z" fill="#E65946"/>
+</g>
+<g id="Highlight" filter="url(#filter1_fn_0_171)">
+<path d="M551.074 59.1607C1405.93 183.867 946.875 703.66 907.073 770.188C867.272 836.716 560.631 392.028 406.94 300.081C253.25 208.133 160.925 79.6635 200.726 13.1354C240.527 -53.3928 397.383 -32.7866 551.074 59.1607Z" fill="#FFE3EA" fill-opacity="0.95"/>
+</g>
+<g id="Rose" filter="url(#filter2_fn_0_171)">
+<ellipse cx="1286.08" cy="104.502" rx="377.923" ry="269.945" fill="#E55A7F"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_fn_0_171" x="-463.169" y="-295.169" width="1460.03" height="1291.92" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="75.5847" result="effect1_foregroundBlur_0_171"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.852226734161377 1.852226734161377" stitchTiles="stitch" numOctaves="3" result="noise" seed="9599" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="effect1_foregroundBlur_0_171" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(255, 255, 255, 0.25)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect2_noise_0_171">
+<feMergeNode in="effect1_foregroundBlur_0_171" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<filter id="filter1_fn_0_171" x="-67.6716" y="-285.036" width="1392.46" height="1321.13" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="129.574" result="effect1_foregroundBlur_0_171"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.852226734161377 1.852226734161377" stitchTiles="stitch" numOctaves="3" result="noise" seed="9599" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="effect1_foregroundBlur_0_171" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(255, 255, 255, 0.25)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect2_noise_0_171">
+<feMergeNode in="effect1_foregroundBlur_0_171" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<filter id="filter2_fn_0_171" x="778.58" y="-295.017" width="1014.99" height="799.038" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="64.7869" result="effect1_foregroundBlur_0_171"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.852226734161377 1.852226734161377" stitchTiles="stitch" numOctaves="3" result="noise" seed="9599" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="effect1_foregroundBlur_0_171" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(255, 255, 255, 0.25)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect2_noise_0_171">
+<feMergeNode in="effect1_foregroundBlur_0_171" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<clipPath id="clip0_0_171">
+<rect width="1408" height="700" fill="white"/>
+</clipPath>
+</defs>
+</svg>

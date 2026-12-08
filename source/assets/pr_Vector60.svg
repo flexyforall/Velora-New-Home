@@ -1,0 +1,31 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="2788.8" height="1079.55" viewBox="0 0 2788.8 1079.55" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Vector 60" opacity="0.5" filter="url(#filter0_fn_0_128)">
+<use xlink:href="#stroke0_0_128" fill="#F4A7BA"/>
+<use xlink:href="#stroke0_0_128" fill="url(#paint0_linear_0_128)"/>
+</g>
+<defs>
+<filter id="filter0_fn_0_128" x="-4.2695e-06" y="7.01451e-08" width="2788.8" height="1079.55" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="120" result="effect1_foregroundBlur_0_128"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.852226734161377 1.852226734161377" stitchTiles="stitch" numOctaves="3" result="noise" seed="9599" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="effect1_foregroundBlur_0_128" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(24, 24, 24, 0.8)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect2_noise_0_128">
+<feMergeNode in="effect1_foregroundBlur_0_128" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_0_128" x1="499.466" y1="528.61" x2="2246.72" y2="541.334" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E65946"/>
+<stop offset="0.418269" stop-color="#F4A7BA"/>
+<stop offset="1" stop-color="#E55A7F"/>
+</linearGradient>
+<path id="stroke0_0_128" d="M1086.48 507.618C992.616 507.618 864.803 240.752 657.521 240.752C121.029 217.923 138.4 721.728 500.556 802.715C862.713 883.703 2199.06 805.869 2302.31 805.869C2405.56 805.869 2757.92 443.204 2373.3 437.366C2143.35 433.876 1996.56 581.172 1876.11 581.172C1755.65 581.172 1570.47 391.497 1377.59 388.569C1282.2 387.121 1180.34 507.618 1086.48 507.618Z"/>
+</defs>
+</svg>
