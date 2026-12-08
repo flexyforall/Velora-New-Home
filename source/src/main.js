@@ -471,7 +471,7 @@
     vcards.forEach((c, i) => c.style.setProperty('--cy', (ys[i] - s).toFixed(1) + 'px'));
     let tc = mid;
     if (q <= 0) tc = s + T_NAT;
-    else { const dl = (mid + 118) - (mid + 1018 - P); if (dl > 0) tc = mid - (dl + dl * dl / 400); }
+    else { const dl = P - 778; if (dl > 0) tc = mid - dl * .85; }   // released when /03 is 240px under the centre; drifts up a bit slower than the flow, so /03 never catches it
     vTitle.style.setProperty('--ty', (tc - s - 470).toFixed(1) + 'px');
     const jTop = mid + 1136 - P;                            // journey (symbol stage) top in the viewport
     jShift = jTop - (s + V.Hv);
