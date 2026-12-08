@@ -239,16 +239,49 @@
     });
   }
   // values: 4 lines flowing down into the Velora symbol
-  $$('#vLines path[data-pulse]').forEach((p, i) => addPulses(p, $('#vLines'), { dur: 9000 + i * 900, delay: i * 2100, len: .1, group: 'values', op: 1.4 }));
-  // stage: short vertical runs that finish the journey into the symbol
-  $$('#sLines g:first-child path').forEach((p, i) => addPulses(p, $('#sLines .s-pulses'), { dur: 3200, delay: 600 + i * 700, len: .4, group: 'stage', op: 1.4 }));
-  // products: the white gradient itself flows along the lines (SMIL in the SVG); here only the draw-in
+  /* soft flows: a moving gradient band along each line (blurred edges by nature, no per-frame JS) */
+  let flowId = 0;
+  function addFlow(shape, svg, { color = '#e55a7f', peak = .8, period = 900, dur = 9, axis = 'y', begin = 0, group = 'x' } = {}) {
+    let defs = svg.querySelector('defs');
+    if (!defs) { defs = document.createElementNS(SVGNS, 'defs'); svg.prepend(defs); }
+    const id = 'flow' + (++flowId);
+    const g = document.createElementNS(SVGNS, 'linearGradient');
+    g.setAttribute('id', id); g.setAttribute('gradientUnits', 'userSpaceOnUse'); g.setAttribute('spreadMethod', 'repeat');
+    g.setAttribute('x1', 0); g.setAttribute('y1', 0);
+    g.setAttribute('x2', axis === 'x' ? period : 0); g.setAttribute('y2', axis === 'y' ? period : 0);
+    [[0, 0], [.32, 0], [.44, peak * .35], [.5, peak], [.56, peak * .35], [.68, 0], [1, 0]].forEach(([o, a]) => {
+      const s = document.createElementNS(SVGNS, 'stop');
+      s.setAttribute('offset', o); s.setAttribute('stop-color', color); s.setAttribute('stop-opacity', a);
+      g.appendChild(s);
+    });
+    if (!reduce) {
+      const an = document.createElementNS(SVGNS, 'animateTransform');
+      an.setAttribute('attributeName', 'gradientTransform'); an.setAttribute('type', 'translate');
+      an.setAttribute('from', '0 0'); an.setAttribute('to', axis === 'x' ? `${period} 0` : `0 ${period}`);
+      an.setAttribute('dur', dur + 's'); an.setAttribute('begin', -begin + 's'); an.setAttribute('repeatCount', 'indefinite');
+      g.appendChild(an);
+    }
+    defs.appendChild(g);
+    const c = shape.cloneNode(false);
+    c.removeAttribute('data-pulse'); c.removeAttribute('data-flow'); c.removeAttribute('class'); c.removeAttribute('pathLength');
+    c.setAttribute('stroke', `url(#${id})`); c.setAttribute('stroke-opacity', 1); c.setAttribute('stroke-width', 1); c.setAttribute('fill', 'none');
+    c.setAttribute('class', 'pulse flow');
+    (shape.closest('g') && shape.closest('g') !== svg ? shape.closest('g').parentNode : svg).appendChild(c);
+    (groups[group] = groups[group] || new Set()).add(svg);
+  }
+  // values: pink light sliding down into the Velora symbol
+  $$('#vLines path[data-pulse]').forEach((p, i) => addFlow(p, $('#vLines'), { color: '#e55a7f', peak: .85, period: 1100, dur: 11 + i * 1.3, begin: i * 2.7, group: 'values' }));
+  // stage: the same light finishing its way into the symbol
+  $$('#sLines g:first-child path').forEach((p, i) => addFlow(p, $('#sLines'), { color: '#e55a7f', peak: .85, period: 460, dur: 4.6 + i * .5, begin: i * 1.1, group: 'stage' }));
+  // products: soft white light along the lines into the symbol, and out along the beam
   $$('.pr-lines .vec path, .pr-lines .beam line').forEach((p, i) => {
     p.classList.add('base'); p.setAttribute('pathLength', '1');
-    const host = p.ownerSVGElement, beam = p.tagName === 'line';
-    addPulses(p, host, { dur: beam ? 15000 : 11000 + i * 1200, delay: 1200 + i * 1600, color: '#ffffff', core: '#ffffff', width: 1, len: beam ? .05 : .09, group: 'products', op: .55 });
+    const beam = p.tagName === 'line';
+    addFlow(p, p.ownerSVGElement, beam
+      ? { color: '#ffffff', peak: .45, period: 1400, dur: 10, axis: 'x', begin: 2, group: 'products' }
+      : { color: '#ffffff', peak: .42, period: 1300, dur: 12 + i * 1.4, begin: i * 3, group: 'products' });
   });
-  const setGroup = (g, on) => (groups[g] || []).forEach(a => (on ? a.play() : a.pause()));
+  var setGroup = (g, on) => (groups[g] || []).forEach(s => { try { on ? s.unpauseAnimations() : s.pauseAnimations(); } catch (e) {} });
   new IntersectionObserver(([e]) => setGroup('values', e.isIntersecting)).observe($('#values'));
   const jObs = new IntersectionObserver(([e]) => { setGroup('stage', e.isIntersecting); if (!e.isIntersecting) { setGroup('products', false); aur.set(false); } });
   jObs.observe($('#journey'));
@@ -339,7 +372,7 @@
     live = on;
     products.classList.toggle('is-live', on);
     clearTimeout(streamT);
-    if (on) streamT = setTimeout(() => setGroup('products', true), 2000); else setGroup('products', false);
+    if (on) setGroup('products', true); else setGroup('products', false);
     ptabs.classList.toggle('is-live', on);
     $$('.airy', products).forEach(a => a.parentElement.classList.toggle('is-in', on));
     if (on) { setProduct(active); }
@@ -357,7 +390,7 @@
   /* =========================================================
      SCROLL ENGINE
      ========================================================= */
-  const JOURNEY = { A: -140, B0: 260, B1: 950, C0: 950, C1: 1220, D0: 1230, D1: 1640, E: 1700 };
+  const JOURNEY = { A: -10, B0: 260, B1: 950, C0: 950, C1: 1220, D0: 1230, D1: 1640, E: 1700 };
   const heroVisual = $('#heroVisual'), vTitle = $('#vTitle'), values = $('#values');
   const journey = $('#journey'), stage = $('#stage'), floatIcon = $('#floatIcon'), toolsTitle = $('#toolsTitle'), sLines = $('#sLines');
   const combos = [[0, 1, 2, 3, 4], [0, 1, 3, 4], [0, 2], [1, 2, 3], [2, 3, 4], [0, 4], [0, 1, 2, 3, 4]];
@@ -373,8 +406,8 @@
   let smoothD = null, lastY = scrollY;
   const hdr = $('#hdr'), vcards = $$('.vcard');
   // viewport y = s*(1+k) + b  (s = top of the values section). Title moves at 35% speed, cards at ~150%
-  const CARDS = [{ k: .8, b: 760 }, { k: .8, b: 960 }, { k: .8, b: 1160 }], CARD_TOP = [82.29, 210.29, 664];
-  const T_BASE = 380, T_RELEASE = -560;                    // title: flows in, holds at screen centre, then leaves
+  const CARDS = [{ k: .6, b: 748 }, { k: .9, b: 926 }, { k: 1.2, b: 1164 }], CARD_TOP = [82.29, 210.29, 664];
+  const T_BASE = 380, T_RELEASE = -420;                    // title: flows in, holds at screen centre, then leaves
   function onScroll() {
     /* header: hide on the way down, show on the way up */
     const y = scrollY, dy = y - lastY;
@@ -395,7 +428,7 @@
     const ty = tcTarget - (s + 470);
     vTitle.style.setProperty('--ty', ty.toFixed(1) + 'px');
     const tc = vr.top + 470 + ty; // title centre in viewport
-    vTitle.style.setProperty('--to', clamp((tc - 60) / 200).toFixed(3));
+    vTitle.style.setProperty('--to', clamp((tc - 130) / 150).toFixed(3));
     vcards.forEach((c, i) => { const { k, b } = CARDS[i]; c.style.setProperty('--cy', (k * vr.top + b - CARD_TOP[i]).toFixed(1) + 'px'); });
     if (tc < H * .82) vTitle.classList.add('is-in');
     tick();
