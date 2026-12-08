@@ -329,7 +329,7 @@ body{font-variant-ligatures:no-common-ligatures}
 .stage-bg{position:absolute;inset:0;background:linear-gradient(180deg,#fafafa,#f7f7f7)}
 .stage-in{position:absolute;top:0;left:50%;width:1440px;height:100%;margin-left:-720px}
 .s-lines{position:absolute;left:0;top:0;clip-path:inset(var(--T,230px) 0 calc(100% - var(--B,230px)) 0);opacity:var(--slo,1)}
-.tools-title{position:absolute;left:50%;top:calc(var(--mid,406px) + 88px);display:flex;flex-direction:column;align-items:center;gap:12px;white-space:nowrap;text-align:center;
+.tools-title{position:absolute;left:50%;top:calc(var(--mid,406px) - 36px);display:flex;flex-direction:column;align-items:center;gap:12px;white-space:nowrap;text-align:center;
   transform:translate(-50%,var(--tty,0px));opacity:var(--tto,1)}
 .h3{margin:0;font-size:48px;font-weight:500;line-height:1;letter-spacing:-1.44px;white-space:nowrap}
 .s55{font-size:55px;letter-spacing:-1.1px}

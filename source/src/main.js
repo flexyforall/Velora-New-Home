@@ -399,9 +399,9 @@
      SCROLL ENGINE
      ========================================================= */
   const JOURNEY = {};
-  const LAG = .4, LAG_FROM = 420;                       // the symbol starts trailing when the stage top is 500px from the top
+  const LAG = .4, LAG_FROM = 420, TOOLS_UP = 124;   // symbol + title + icons are centred as one group: symbol centre = mid - 124                       // the symbol starts trailing when the stage top is 500px from the top
   function computeJourney() {
-    const mid = H / 2, pin = (286 + LAG * LAG_FROM - mid) / (1 - LAG);   // d at which the symbol reaches the centre
+    const mid = H / 2, pin = (286 + LAG * LAG_FROM - (mid - TOOLS_UP)) / (1 - LAG);   // d at which the symbol reaches its spot
     Object.assign(JOURNEY, { pin, A: pin - 20, B0: pin + 250, B1: pin + 940 });
     JOURNEY.C0 = JOURNEY.B1; JOURNEY.C1 = JOURNEY.C0 + 270;
     JOURNEY.D0 = JOURNEY.C1 + 10; JOURNEY.D1 = JOURNEY.D0 + 410; JOURNEY.E = JOURNEY.D1 + 60;
@@ -426,7 +426,7 @@
   const hdr = $('#hdr'), vcards = $$('.vcard');
   // viewport y = s*(1+k) + b  (s = top of the values section). Title moves at 35% speed, cards at ~150%
   // 02 slower, 03 fast enough to catch it up
-  const CARDS = [{ k: 1.2, b: 724 }, { k: .7, b: 880 }, { k: 1.4, b: 1100 }], CARD_TOP = [82.29, 210.29, 664];
+  const CARDS = [{ k: 1.2, b: 724 }, { k: .7, b: 880 }, { k: 1, b: 1052 }], CARD_TOP = [82.29, 210.29, 664];
   const T_BASE = 380, T_RELEASE = -420;
   const vpx = $$('.v-px .px').map(el => ({ el, k: (Math.random() * 0.9 - 0.35) }));   // -0.35 .. 0.55 of page speed                    // title: flows in, holds at screen centre, then leaves
   function onScroll() {
@@ -471,7 +471,7 @@
     const J = JOURNEY;
     /* line hand-off from the values section into the stage */
     const mid = H / 2, u = -d;                                          // u: journey top in the viewport
-    const iconY = Math.max(mid, u + 286 + LAG * Math.max(0, LAG_FROM - u)); // symbol centre in the viewport (before C/D)
+    const iconY = Math.max(mid - TOOLS_UP, u + 286 + LAG * Math.max(0, LAG_FROM - u)); // symbol centre in the viewport (before C/D)
     const vs = Math.max(0, u);                                          // stage top in the viewport
     const lineTop = Math.max(0, 230 - Math.max(d, 0)), lineBot = iconY - vs - 56;
     sLines.style.setProperty('--T', lineTop.toFixed(1) + 'px');
@@ -481,7 +481,7 @@
     const shown = d > J.A;
     toolsTitle.classList.toggle('is-in', shown);
     ptabs.classList.toggle('is-shown', shown);
-    floatIcon.classList.toggle('glow', iconY <= mid + 1);
+    floatIcon.classList.toggle('glow', iconY <= mid - TOOLS_UP + 1);
 
     /* B: icon sets change */
     (d > J.B0 && d < J.B1) ? startCombos() : stopCombos();
@@ -508,7 +508,7 @@
     const cy = lerp(lerp(iconY - vs, mid - 38, c), mid + 14, k);
     floatIcon.style.transform = `translateY(${(cy - size / 2).toFixed(1)}px) scale(${(size / 112).toFixed(4)})`;
     const barH = c > .3 ? 52 : 64;
-    const by = lerp(lerp(mid + 270, mid + 149, c), H - 40 - 26, k) - barH / 2;
+    const by = lerp(lerp(mid + 150, mid + 149, c), H - 40 - 26, k) - barH / 2;
     ptabs.style.transform = `translate(-50%, ${by.toFixed(1)}px)`;
 
     /* E: products live */
