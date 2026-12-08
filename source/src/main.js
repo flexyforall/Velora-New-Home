@@ -241,7 +241,9 @@
   // values: 4 lines flowing down into the Velora symbol
   /* soft flows: a moving gradient band along each line (blurred edges by nature, no per-frame JS) */
   let flowId = 0;
-  function addFlow(shape, svg, { color = '#e55a7f', peak = .8, period = 900, dur = 9, axis = 'y', begin = 0, group = 'x' } = {}) {
+  /* A travelling segment styled like the Figma "glowing lines": edge colour at 0 → bright core → edge colour at 0.
+     band = segment length (px), period = distance between segments on one line (px), speed in px/s. */
+  function addFlow(shape, svg, { edge = '#e55a7f', core = '#ffc3d3', peak = 1, band = 200, period = 1100, speed = 110, width = 1.2, axis = 'y', dir = 1, begin = 0, group = 'x' } = {}) {
     let defs = svg.querySelector('defs');
     if (!defs) { defs = document.createElementNS(SVGNS, 'defs'); svg.prepend(defs); }
     const id = 'flow' + (++flowId);
@@ -249,46 +251,40 @@
     g.setAttribute('id', id); g.setAttribute('gradientUnits', 'userSpaceOnUse'); g.setAttribute('spreadMethod', 'repeat');
     g.setAttribute('x1', 0); g.setAttribute('y1', 0);
     g.setAttribute('x2', axis === 'x' ? period : 0); g.setAttribute('y2', axis === 'y' ? period : 0);
-    [[0, 0], [.32, 0], [.44, peak * .35], [.5, peak], [.56, peak * .35], [.68, 0], [1, 0]].forEach(([o, a]) => {
+    const f = band / period;
+    [[0, edge, 0], [.5 - f / 2, edge, 0], [.5, core, peak], [.5 + f / 2, edge, 0], [1, edge, 0]].forEach(([o, col, a]) => {
       const s = document.createElementNS(SVGNS, 'stop');
-      s.setAttribute('offset', o); s.setAttribute('stop-color', color); s.setAttribute('stop-opacity', a);
+      s.setAttribute('offset', o); s.setAttribute('stop-color', col); s.setAttribute('stop-opacity', a);
       g.appendChild(s);
     });
     if (!reduce) {
       const an = document.createElementNS(SVGNS, 'animateTransform');
       an.setAttribute('attributeName', 'gradientTransform'); an.setAttribute('type', 'translate');
-      an.setAttribute('from', '0 0'); an.setAttribute('to', axis === 'x' ? `${period} 0` : `0 ${period}`);
-      an.setAttribute('dur', dur + 's'); an.setAttribute('begin', -begin + 's'); an.setAttribute('repeatCount', 'indefinite');
+      an.setAttribute('from', '0 0');
+      an.setAttribute('to', axis === 'x' ? `${dir * period} 0` : `0 ${dir * period}`);
+      an.setAttribute('dur', (period / speed).toFixed(2) + 's'); an.setAttribute('begin', -begin + 's'); an.setAttribute('repeatCount', 'indefinite');
       g.appendChild(an);
     }
     defs.appendChild(g);
     const c = shape.cloneNode(false);
-    c.removeAttribute('data-pulse'); c.removeAttribute('data-flow'); c.removeAttribute('class'); c.removeAttribute('pathLength');
-    c.setAttribute('stroke', `url(#${id})`); c.setAttribute('stroke-opacity', 1); c.setAttribute('stroke-width', 1); c.setAttribute('fill', 'none');
+    ['data-pulse', 'data-flow', 'class', 'pathLength', 'stroke-dasharray', 'stroke-dashoffset'].forEach(a => c.removeAttribute(a));
+    c.setAttribute('stroke', `url(#${id})`); c.setAttribute('stroke-opacity', 1); c.setAttribute('stroke-width', width);
+    c.setAttribute('fill', 'none'); c.setAttribute('stroke-linecap', 'round');
     c.setAttribute('class', 'pulse flow');
-    (shape.closest('g') && shape.closest('g') !== svg ? shape.closest('g').parentNode : svg).appendChild(c);
+    svg.appendChild(c);
     (groups[group] = groups[group] || new Set()).add(svg);
   }
-  // values: pink light sliding down into the Velora symbol
-  $$('#vLines path[data-pulse]').forEach((p, i) => addFlow(p, $('#vLines'), { color: '#e55a7f', peak: .85, period: 1100, dur: 11 + i * 1.3, begin: i * 2.7, group: 'values' }));
-  // stage: the same light finishing its way into the symbol
-  $$('#sLines g:first-child path').forEach((p, i) => addFlow(p, $('#sLines'), { color: '#e55a7f', peak: .85, period: 460, dur: 4.6 + i * .5, begin: i * 1.1, group: 'stage' }));
-  // products: soft white light along the lines into the symbol, and out along the beam
-  $$('.pr-lines .vec path, .pr-lines .beam line').forEach(p => { p.classList.add('base'); p.setAttribute('pathLength', '1'); });
-  $$('.pr-lines svg').forEach((svg, i) => {
-    const beam = !!svg.closest('.beam');
-    svg.querySelectorAll('linearGradient').forEach(g => {
-      const dx = +g.getAttribute('x2') - +g.getAttribute('x1'), dy = +g.getAttribute('y2') - +g.getAttribute('y1');
-      const sx = beam ? dx : -dx, sy = beam ? dy : -dy;     // drift toward the Velora symbol / out along the beam
-      g.setAttribute('spreadMethod', 'repeat');
-      if (reduce) return;
-      const an = document.createElementNS(SVGNS, 'animateTransform');
-      an.setAttribute('attributeName', 'gradientTransform'); an.setAttribute('type', 'translate');
-      an.setAttribute('from', '0 0'); an.setAttribute('to', `${sx.toFixed(1)} ${sy.toFixed(1)}`);
-      an.setAttribute('dur', (beam ? 14 : 16 + i * 2.5) + 's'); an.setAttribute('begin', -(i * 4) + 's'); an.setAttribute('repeatCount', 'indefinite');
-      g.appendChild(an);
-    });
-    (groups.products = groups.products || new Set()).add(svg);
+  // values: pink segments falling down the four lines into the Velora symbol (as in Figma)
+  $$('#vLines path[data-pulse]').forEach((p, i) => addFlow(p, $('#vLines'), { band: 190, period: 1200, speed: 120, begin: i * 2.6 + (i % 2) * 1.3, group: 'values' }));
+  // stage: the same segments finishing their way into the symbol
+  $$('#sLines g:first-child path').forEach((p, i) => addFlow(p, $('#sLines'), { band: 120, period: 520, speed: 120, begin: i * 1.2, group: 'stage' }));
+  // products: lines stay exactly as in Figma; soft white segments travel along them toward the symbol, and out along the beam
+  $$('.pr-lines .vec path, .pr-lines .beam line').forEach((p, i) => {
+    p.classList.add('base'); p.setAttribute('pathLength', '1');
+    const beam = p.tagName === 'line';
+    addFlow(p, p.ownerSVGElement, beam
+      ? { edge: '#ffffff', core: '#ffffff', peak: .6, band: 240, period: 1500, speed: 130, width: 1.5, axis: 'x', begin: 3, group: 'products' }
+      : { edge: '#ffffff', core: '#ffffff', peak: .7, band: 240, period: 900, speed: 110, width: 1.2, begin: i * 3.1, group: 'products' });
   });
   var setGroup = (g, on) => (groups[g] || []).forEach(s => { try { on ? s.unpauseAnimations() : s.pauseAnimations(); } catch (e) {} });
   new IntersectionObserver(([e]) => setGroup('values', e.isIntersecting)).observe($('#values'));
