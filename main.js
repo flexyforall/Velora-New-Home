@@ -24,7 +24,7 @@
     root.style.setProperty('--H', H + 'px');
   }
   fit();
-  addEventListener('resize', () => { fit(); onScroll(); });
+  addEventListener('resize', () => { fit(); if (typeof setWord === 'function' && !document.querySelector('#caret.typing')) setWord(cur); onScroll(); });
   const rectOf = el => { const r = el.getBoundingClientRect(); return { top: r.top / Z, bottom: r.bottom / Z, height: r.height / Z }; };
 
   /* ---------- number formatting / counters ---------- */
@@ -70,7 +70,7 @@
   const apps = { fr: $('.app-fr'), dm: $('.app-dm') };
   const notifs = { fr: $('[data-notif="fr"]'), dm: $('[data-notif="dm"]') };
   const order = ['fr', 'dm'];
-  const CYCLE = 8000;
+  const CYCLE = 6500;
   let heroIdx = 0, heroTimers = [], heroVisible = true, heroRunning = false, cycleTimer = null;
 
   $$('#frBars .day').forEach((d, j) => d.style.setProperty('--j', j));
@@ -144,24 +144,27 @@
     const cs = $$('.ch', typedEl);
     for (let i = cs.length - 1; i >= 0; i--) {
       cs[i].classList.add('out');
+      typedEl.style.setProperty('--step', '30ms');
       typedEl.style.width = (i ? curL.ws[i - 1] : 0) + 'px';
-      await wait(34);
-      setTimeout(() => cs[i].remove(), 260);
+      await wait(30);
+      setTimeout(() => cs[i].remove(), 200);
     }
-    await wait(260);
+    await wait(160);
     // type
     const L = layout(word);
     typedEl.setAttribute('aria-label', word);
     for (let i = 0; i < word.length; i++) {
       const s = letter(word[i], L.xs[i], L.full);
       s.classList.add('pre'); typedEl.appendChild(s);
+      const step = word[i] === ' ' ? 30 : 46;
+      typedEl.style.setProperty('--step', step + 'ms');
       typedEl.style.width = L.ws[i] + 'px';
       requestAnimationFrame(() => requestAnimationFrame(() => s.classList.remove('pre')));
-      await wait(word[i] === ' ' ? 40 : 62);
+      await wait(step);
     }
     cur = word; curL = L;
     caret.classList.remove('typing');
-    await wait(1400);
+    await wait(1200);
     caret.classList.remove('on');
   }
   setWord('fundraising');
@@ -185,6 +188,10 @@
   }).observe($('#heroVisual'));
   document.addEventListener('visibilitychange', () => { if (!document.hidden && started) scheduleHero(); else clearTimeout(cycleTimer); });
 
+  document.addEventListener('transitionend', e => {
+    const t = e.target;
+    if ((e.propertyName === 'mask-position' || e.propertyName === '-webkit-mask-position') && t.classList && (t.classList.contains('airy') || t.classList.contains('blind-in'))) t.classList.add('done');
+  });
   let started = false;
   const loaded = new Promise(r => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })));
   async function intro() {
@@ -192,6 +199,7 @@
     try { await Promise.all($$('.hero img').map(i => i.decode().catch(() => {}))); } catch (e) {}
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     await wait(120);
+    setWord(cur);
     document.body.classList.remove('is-loading');
     requestAnimationFrame(() => document.body.classList.add('is-ready'));
     await wait(reduce ? 0 : 1250);
@@ -207,7 +215,7 @@
   const groups = {};
   function addPulses(shape, host, { dur = 4200, delay = 0, reverse = false, color = '#e55a7f', core = '#f27a99', width = 1, len = .1, group = 'x', op = 1 } = {}) {
     const d = shape.getAttribute('d');
-    const layers = [{ L: len * 1.7, w: width, o: .25 * op, c: color }, { L: len, w: width, o: .55 * op, c: color }, { L: len * .45, w: width, o: op, c: core }];
+    const layers = [[2.4, .07], [1.8, .1], [1.25, .14], [.75, .22], [.35, .4]].map(([m, o], i) => ({ L: len * m, w: width, o: o * op, c: i === 4 ? core : color }));
     layers.forEach(({ L, w, o, c }) => {
       let el;
       if (shape.tagName === 'line') {
@@ -221,21 +229,24 @@
       host.appendChild(el);
       if (reduce) { el.remove(); return; }
       const a = L / 2 + .02, b = L / 2 - 1.02;
-      const an = el.animate([{ strokeDashoffset: reverse ? b : a }, { strokeDashoffset: reverse ? a : b }],
-        { duration: dur, delay, iterations: Infinity, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'both' });
+      const an = el.animate([
+        { offset: 0, strokeDashoffset: reverse ? b : a, opacity: 0 },
+        { offset: .14, opacity: 1 },
+        { offset: .8, opacity: 1 },
+        { offset: 1, strokeDashoffset: reverse ? a : b, opacity: 0 }],
+        { duration: dur, delay, iterations: Infinity, easing: 'linear', fill: 'both' });
       (groups[group] = groups[group] || []).push(an);
     });
   }
   // values: 4 lines flowing down into the Velora symbol
-  $$('#vLines path[data-pulse]').forEach((p, i) => addPulses(p, $('#vLines'), { dur: 5200 + i * 650, delay: i * 1300, len: .085, group: 'values' }));
+  $$('#vLines path[data-pulse]').forEach((p, i) => addPulses(p, $('#vLines'), { dur: 9000 + i * 900, delay: i * 2100, len: .1, group: 'values', op: 1.4 }));
   // stage: short vertical runs that finish the journey into the symbol
-  $$('#sLines g:first-child path').forEach((p, i) => addPulses(p, $('#sLines .s-pulses'), { dur: 2300, delay: 600 + i * 420, len: .35, group: 'stage' }));
+  $$('#sLines g:first-child path').forEach((p, i) => addPulses(p, $('#sLines .s-pulses'), { dur: 3200, delay: 600 + i * 700, len: .4, group: 'stage', op: 1.4 }));
   // products: the white gradient itself flows along the lines (SMIL in the SVG); here only the draw-in
   $$('.pr-lines .vec path, .pr-lines .beam line').forEach((p, i) => {
     p.classList.add('base'); p.setAttribute('pathLength', '1');
     const host = p.ownerSVGElement, beam = p.tagName === 'line';
-    addPulses(p, host, { dur: beam ? 3400 : 6200 + i * 700, delay: 2200 + i * 900, color: '#ffffff', core: '#ffffff', width: beam ? 1.5 : 1, len: beam ? .07 : .09, group: 'products', op: .55 });
-    if (!beam) addPulses(p, host, { dur: 7400 + i * 500, delay: 5600 + i * 1100, color: '#ffffff', core: '#ffffff', width: 1, len: .06, group: 'products', op: .4 });
+    addPulses(p, host, { dur: beam ? 15000 : 11000 + i * 1200, delay: 1200 + i * 1600, color: '#ffffff', core: '#ffffff', width: 1, len: beam ? .05 : .09, group: 'products', op: .55 });
   });
   const setGroup = (g, on) => (groups[g] || []).forEach(a => (on ? a.play() : a.pause()));
   new IntersectionObserver(([e]) => setGroup('values', e.isIntersecting)).observe($('#values'));
@@ -346,7 +357,7 @@
   /* =========================================================
      SCROLL ENGINE
      ========================================================= */
-  const JOURNEY = { A: -140, B0: 260, B1: 1000, C0: 1000, C1: 1350, D0: 1380, D1: 2000, E: 2050 };
+  const JOURNEY = { A: -140, B0: 260, B1: 950, C0: 950, C1: 1220, D0: 1230, D1: 1640, E: 1700 };
   const heroVisual = $('#heroVisual'), vTitle = $('#vTitle'), values = $('#values');
   const journey = $('#journey'), stage = $('#stage'), floatIcon = $('#floatIcon'), toolsTitle = $('#toolsTitle'), sLines = $('#sLines');
   const combos = [[0, 1, 2, 3, 4], [0, 1, 3, 4], [0, 2], [1, 2, 3], [2, 3, 4], [0, 4], [0, 1, 2, 3, 4]];
@@ -362,7 +373,8 @@
   let smoothD = null, lastY = scrollY;
   const hdr = $('#hdr'), vcards = $$('.vcard');
   // viewport y = s*(1+k) + b  (s = top of the values section). Title moves at 35% speed, cards at ~150%
-  const CARDS = [{ k: .5, b: 640 }, { k: .55, b: 800 }, { k: .5, b: 1060 }], CARD_TOP = [82.29, 210.29, 664];
+  const CARDS = [{ k: .8, b: 760 }, { k: .8, b: 960 }, { k: .8, b: 1160 }], CARD_TOP = [82.29, 210.29, 664];
+  const T_BASE = 380, T_RELEASE = -560;                    // title: flows in, holds at screen centre, then leaves
   function onScroll() {
     /* header: hide on the way down, show on the way up */
     const y = scrollY, dy = y - lastY;
@@ -372,17 +384,20 @@
     const hv = rectOf(heroVisual);
     const hp = easeIO(range(H - hv.bottom, 10, H - 220));
     const hw = heroVisual.offsetWidth;
-    heroVisual.style.setProperty('--hs', (1 - hp * (1 - 1200 / hw)).toFixed(5));
+    const target = Math.min(innerWidth / Z, 1440) - 44;   // header container: 22px side padding
+    heroVisual.style.setProperty('--hs', (1 - hp * (1 - Math.min(1, target / hw))).toFixed(5));
     heroVisual.style.setProperty('--hc', (1 - hp).toFixed(3));
 
     /* values: title moves slower than the cards, each card at its own speed */
     const vr = rectOf(values);
-    const ty = -50 - 0.65 * vr.top;                        // title: y = 420 + 0.35*s
+    const s = vr.top, mid = H / 2;
+    const tcTarget = s + T_BASE > mid ? s + T_BASE : (s > T_RELEASE ? mid : mid + (s - T_RELEASE));
+    const ty = tcTarget - (s + 470);
     vTitle.style.setProperty('--ty', ty.toFixed(1) + 'px');
     const tc = vr.top + 470 + ty; // title centre in viewport
-    vTitle.style.setProperty('--to', clamp((tc - 120) / 160).toFixed(3));
+    vTitle.style.setProperty('--to', clamp((tc - 60) / 200).toFixed(3));
     vcards.forEach((c, i) => { const { k, b } = CARDS[i]; c.style.setProperty('--cy', (k * vr.top + b - CARD_TOP[i]).toFixed(1) + 'px'); });
-    if (tc < H * .74) vTitle.classList.add('is-in');
+    if (tc < H * .82) vTitle.classList.add('is-in');
     tick();
   }
 
