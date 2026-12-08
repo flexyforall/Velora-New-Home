@@ -423,7 +423,7 @@
     }
     W = sPin + Hv - q0;
     const P = q => q + E * smooth((q - q0) / W) - ex0;           // stack progress at page scroll q
-    let lo = 0, hi = 4000; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; (P(m) < 490) ? lo = m : hi = m; }
+    let lo = 0, hi = 4000; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; (P(m) < 230) ? lo = m : hi = m; }
     Object.assign(VAL, { sPin, q0, W, E, ex0, Hv, qRel: lo });   // qRel: /02 touches the title
     values.style.height = Hv.toFixed(1) + 'px';
     vpxEls.forEach(p => p.el.style.top = (p.top * Hv / 1019).toFixed(1) + 'px');
@@ -473,7 +473,7 @@
     vcards.forEach((c, i) => c.style.setProperty('--cy', (ys[i] - s).toFixed(1) + 'px'));
     let tc = mid;
     if (q <= 0) tc = s + T_NAT;
-    else if (q > V.qRel) tc = mid - (q - V.qRel) * .8;   // /02 reaches the title: it drifts up at 80% of the scroll and is gone by the time /03 has passed
+    else if (q > V.qRel) tc = mid - (q - V.qRel) * .85;   // released while /01 passes it: drifts up at 85% of the scroll, clear of the converging lines
     vTitle.style.setProperty('--ty', (tc - s - 470).toFixed(1) + 'px');
     const jTop = mid + 1136 - P;                            // journey (symbol stage) top in the viewport
     jShift = jTop - (s + V.Hv);
