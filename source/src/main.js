@@ -399,7 +399,7 @@
      SCROLL ENGINE
      ========================================================= */
   const JOURNEY = {};
-  const LAG = .6, LAG_FROM = 500;                       // the symbol starts trailing when the stage top is 500px from the top
+  const LAG = .4, LAG_FROM = 420;                       // the symbol starts trailing when the stage top is 500px from the top
   function computeJourney() {
     const mid = H / 2, pin = (286 + LAG * LAG_FROM - mid) / (1 - LAG);   // d at which the symbol reaches the centre
     Object.assign(JOURNEY, { pin, A: pin - 20, B0: pin + 250, B1: pin + 940 });
@@ -425,7 +425,8 @@
   let smoothD = null, lastY = scrollY;
   const hdr = $('#hdr'), vcards = $$('.vcard');
   // viewport y = s*(1+k) + b  (s = top of the values section). Title moves at 35% speed, cards at ~150%
-  const CARDS = [{ k: 1.5, b: 712 }, { k: .9, b: 926 }, { k: .45, b: 1030 }], CARD_TOP = [82.29, 210.29, 664];
+  // 02 slower, 03 fast enough to catch it up
+  const CARDS = [{ k: 1.2, b: 724 }, { k: .7, b: 880 }, { k: 1.4, b: 1100 }], CARD_TOP = [82.29, 210.29, 664];
   const T_BASE = 380, T_RELEASE = -420;
   const vpx = $$('.v-px .px').map(el => ({ el, k: (Math.random() * 0.9 - 0.35) }));   // -0.35 .. 0.55 of page speed                    // title: flows in, holds at screen centre, then leaves
   function onScroll() {
@@ -446,11 +447,11 @@
     const s = vr.top, mid = H / 2;
     const rel = (mid + 90 - CARDS[1].b) / (1 + CARDS[1].k);              // s at which card 02 touches the title
     const dist = Math.max(0, rel - s);
-    const tcTarget = s + T_BASE > mid ? s + T_BASE : mid - (dist + dist * dist / 260);
+    const tcTarget = s + T_BASE > mid ? s + T_BASE : mid - (dist * 1.2 + dist * dist / 160);
     const ty = tcTarget - (s + 470);
     vTitle.style.setProperty('--ty', ty.toFixed(1) + 'px');
     const tc = vr.top + 470 + ty; // title centre in viewport
-    vTitle.style.setProperty('--to', clamp((tc - 130) / 150).toFixed(3));
+
     vpx.forEach(({ el, k }) => el.style.setProperty('--py', (k * vr.top).toFixed(1) + 'px'));
     vcards.forEach((c, i) => { const { k, b } = CARDS[i]; c.style.setProperty('--cy', (k * vr.top + b - CARD_TOP[i]).toFixed(1) + 'px'); });
     if (tc < H * .82) vTitle.classList.add('is-in');
