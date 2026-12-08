@@ -241,6 +241,16 @@
   // values: 4 lines flowing down into the Velora symbol
   /* soft flows: a moving gradient band along each line (blurred edges by nature, no per-frame JS) */
   let flowId = 0;
+  const flows = [], flowOn = {};
+  (function flowLoop(t) {
+    requestAnimationFrame(flowLoop);
+    if (reduce) return;
+    for (const f of flows) {
+      if (!flowOn[f.group]) continue;
+      const v = (((t / 1000) * f.speed + f.off) % f.period) * f.dir;
+      f.g.setAttribute('gradientTransform', f.axis === 'x' ? `translate(${v.toFixed(1)} 0)` : `translate(0 ${v.toFixed(1)})`);
+    }
+  })(0);
   /* A travelling segment styled like the Figma "glowing lines": edge colour at 0 → bright core → edge colour at 0.
      band = segment length (px), period = distance between segments on one line (px), speed in px/s. */
   function addFlow(shape, svg, { edge = '#e55a7f', core = '#ffc3d3', peak = 1, band = 200, period = 1100, speed = 110, width = 1.2, axis = 'y', dir = 1, begin = 0, group = 'x' } = {}) {
@@ -257,14 +267,7 @@
       s.setAttribute('offset', o); s.setAttribute('stop-color', col); s.setAttribute('stop-opacity', a);
       g.appendChild(s);
     });
-    if (!reduce) {
-      const an = document.createElementNS(SVGNS, 'animateTransform');
-      an.setAttribute('attributeName', 'gradientTransform'); an.setAttribute('type', 'translate');
-      an.setAttribute('from', '0 0');
-      an.setAttribute('to', axis === 'x' ? `${dir * period} 0` : `0 ${dir * period}`);
-      an.setAttribute('dur', (period / speed).toFixed(2) + 's'); an.setAttribute('begin', -begin + 's'); an.setAttribute('repeatCount', 'indefinite');
-      g.appendChild(an);
-    }
+    flows.push({ g, axis, period, speed, dir, off: begin * speed, group });
     defs.appendChild(g);
     const c = shape.cloneNode(false);
     ['data-pulse', 'data-flow', 'class', 'pathLength', 'stroke-dasharray', 'stroke-dashoffset'].forEach(a => c.removeAttribute(a));
@@ -286,9 +289,9 @@
       ? { edge: '#ffffff', core: '#ffffff', peak: .6, band: 240, period: 1500, speed: 130, width: 1.5, axis: 'x', begin: 3, group: 'products' }
       : { edge: '#ffffff', core: '#ffffff', peak: .7, band: 240, period: 900, speed: 110, width: 1.2, begin: i * 3.1, group: 'products' });
   });
-  var setGroup = (g, on) => (groups[g] || []).forEach(s => { try { on ? s.unpauseAnimations() : s.pauseAnimations(); } catch (e) {} });
+  var setGroup = (g, on) => { flowOn[g] = on; };
   new IntersectionObserver(([e]) => setGroup('values', e.isIntersecting)).observe($('#values'));
-  const jObs = new IntersectionObserver(([e]) => { setGroup('stage', e.isIntersecting); if (!e.isIntersecting) { setGroup('products', false); aur.set(false); } });
+  const jObs = new IntersectionObserver(([e]) => { setGroup('stage', e.isIntersecting); setGroup('products', e.isIntersecting && live); if (!e.isIntersecting) aur.set(false); });
   jObs.observe($('#journey'));
 
   /* aurora: tiny canvas, upscaled by the browser = naturally soft. Blobs drift on layered sine paths */
@@ -395,7 +398,18 @@
   /* =========================================================
      SCROLL ENGINE
      ========================================================= */
-  const JOURNEY = { A: -10, B0: 260, B1: 950, C0: 950, C1: 1220, D0: 1230, D1: 1640, E: 1700 };
+  const JOURNEY = {};
+  const LAG = .6, LAG_FROM = 500;                       // the symbol starts trailing when the stage top is 500px from the top
+  function computeJourney() {
+    const mid = H / 2, pin = (286 + LAG * LAG_FROM - mid) / (1 - LAG);   // d at which the symbol reaches the centre
+    Object.assign(JOURNEY, { pin, A: pin - 20, B0: pin + 250, B1: pin + 940 });
+    JOURNEY.C0 = JOURNEY.B1; JOURNEY.C1 = JOURNEY.C0 + 270;
+    JOURNEY.D0 = JOURNEY.C1 + 10; JOURNEY.D1 = JOURNEY.D0 + 410; JOURNEY.E = JOURNEY.D1 + 60;
+    root.style.setProperty('--JH', (JOURNEY.D1 + 260) + 'px');
+    root.style.setProperty('--mid', mid + 'px');
+  }
+  computeJourney();
+  addEventListener('resize', () => { computeJourney(); onScroll(); });
   const heroVisual = $('#heroVisual'), vTitle = $('#vTitle'), values = $('#values');
   const journey = $('#journey'), stage = $('#stage'), floatIcon = $('#floatIcon'), toolsTitle = $('#toolsTitle'), sLines = $('#sLines');
   const combos = [[0, 1, 2, 3, 4], [0, 1, 3, 4], [0, 2], [1, 2, 3], [2, 3, 4], [0, 4], [0, 1, 2, 3, 4]];
@@ -430,7 +444,9 @@
     /* values: title moves slower than the cards, each card at its own speed */
     const vr = rectOf(values);
     const s = vr.top, mid = H / 2;
-    const tcTarget = s + T_BASE > mid ? s + T_BASE : (s > T_RELEASE ? mid : mid + (s - T_RELEASE));
+    const rel = (mid + 90 - CARDS[1].b) / (1 + CARDS[1].k);              // s at which card 02 touches the title
+    const dist = Math.max(0, rel - s);
+    const tcTarget = s + T_BASE > mid ? s + T_BASE : mid - (dist + dist * dist / 260);
     const ty = tcTarget - (s + 470);
     vTitle.style.setProperty('--ty', ty.toFixed(1) + 'px');
     const tc = vr.top + 470 + ty; // title centre in viewport
@@ -453,13 +469,18 @@
   function renderJourney(d) {
     const J = JOURNEY;
     /* line hand-off from the values section into the stage */
-    sLines.style.setProperty('--T', clamp(230 - Math.max(d, 0), 0, 230) + 'px');
+    const mid = H / 2, u = -d;                                          // u: journey top in the viewport
+    const iconY = Math.max(mid, u + 286 + LAG * Math.max(0, LAG_FROM - u)); // symbol centre in the viewport (before C/D)
+    const vs = Math.max(0, u);                                          // stage top in the viewport
+    const lineTop = Math.max(0, 230 - Math.max(d, 0)), lineBot = iconY - vs - 56;
+    sLines.style.setProperty('--T', lineTop.toFixed(1) + 'px');
+    sLines.style.setProperty('--B', Math.max(lineTop, lineBot).toFixed(1) + 'px');
 
     /* A: title + icons appear */
     const shown = d > J.A;
     toolsTitle.classList.toggle('is-in', shown);
     ptabs.classList.toggle('is-shown', shown);
-    floatIcon.classList.toggle('glow', d > -60);
+    floatIcon.classList.toggle('glow', iconY <= mid + 1);
 
     /* B: icon sets change */
     (d > J.B0 && d < J.B1) ? startCombos() : stopCombos();
@@ -483,10 +504,10 @@
     aur.set(k > 0.02);
 
     const size = lerp(112, 96, c);
-    const cy = lerp(lerp(285, 368, c), H / 2 + 14, k);
+    const cy = lerp(lerp(iconY - vs, mid - 38, c), mid + 14, k);
     floatIcon.style.transform = `translateY(${(cy - size / 2).toFixed(1)}px) scale(${(size / 112).toFixed(4)})`;
     const barH = c > .3 ? 52 : 64;
-    const by = lerp(556, H - 40 - 26, k) - barH / 2;
+    const by = lerp(lerp(mid + 270, mid + 149, c), H - 40 - 26, k) - barH / 2;
     ptabs.style.transform = `translate(-50%, ${by.toFixed(1)}px)`;
 
     /* E: products live */
